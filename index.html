@@ -1,0 +1,1275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>반려견 건강관리</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#1f2533;--muted:#717989;--line:#e5e8ef;--accent:#4d78ff;--accentSoft:#eaf0ff;--danger:#d95757;--good:#248a67;--shadow:0 10px 30px rgba(39,48,75,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#edf3ff 0,#f8f9fc 260px,#f5f7fb 100%);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:220px 1fr;gap:20px;padding:20px;min-height:100vh}
+.side{position:sticky;top:20px;height:calc(100vh - 40px);background:rgba(255,255,255,.92);border-radius:24px;padding:17px;box-shadow:var(--shadow)}.brand{font-weight:850;font-size:19px;margin:6px 7px 18px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.petSwitch{display:grid;gap:7px;margin-bottom:18px}.petSwitch button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px;text-align:left}.petSwitch button.active{border-color:#bfd0ff;background:var(--accentSoft);color:var(--accent);font-weight:760}
+.nav{width:100%;border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:13px;margin-bottom:5px;color:#4d5565;font-weight:720}.nav.active{background:var(--accentSoft);color:var(--accent)}.view{display:none}.view.active{display:block}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.toolbar h1{font-size:28px;margin:0}.btn{border:0;border-radius:11px;padding:9px 12px;background:var(--accent);color:#fff;font-weight:740}.btn.secondary{background:#eef1f6;color:#505967}.btn.danger{background:#fff0f0;color:var(--danger)}.btn.good{background:#e9f7f1;color:var(--good)}
+.card{background:var(--card);border-radius:20px;padding:17px;box-shadow:var(--shadow)}.sectionTitle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}.sectionTitle h2{font-size:18px;margin:0}
+.hero{display:grid;grid-template-columns:175px 1fr;gap:22px;align-items:center;background:white;border-radius:28px;padding:22px;box-shadow:var(--shadow)}.avatar{width:175px;height:175px;border-radius:24px;overflow:hidden;background:#e9edf4;position:relative}.avatar img{width:100%;height:100%;object-fit:cover}.avatar button{position:absolute;right:9px;bottom:9px;border:0;border-radius:9px;background:rgba(255,255,255,.94);padding:7px 9px;font-size:12px;font-weight:740}.hero h1{margin:0 0 8px;font-size:38px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{background:#f1f3f7;border-radius:999px;padding:7px 10px;color:var(--muted);font-size:13px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:16px}.metric .k{font-size:12px;color:var(--muted)}.metric .v{font-size:25px;font-weight:850;margin-top:7px}.metric .s{font-size:11px;color:var(--muted);margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.rows{display:grid;gap:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row small{display:block;color:var(--muted);margin-top:3px}
+.record{display:grid;grid-template-columns:1fr auto;gap:12px;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:9px}.record small{display:block;color:var(--muted);margin-top:4px}.actions{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+.mediaGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-top:10px}.mediaItem{border:1px solid var(--line);border-radius:12px;padding:7px;background:#fafbfc}.mediaItem img,.mediaItem video{width:100%;height:120px;object-fit:cover;border-radius:8px;background:#111}.mediaItem small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tab{border:0;border-radius:10px;padding:8px 10px;background:#eef1f6;color:#525b6a}.tab.active{background:var(--accentSoft);color:var(--accent);font-weight:740}
+.modalBack{position:fixed;inset:0;background:rgba(17,22,31,.38);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modalBack.show{display:flex}.modal{width:min(700px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:22px;padding:19px;box-shadow:0 30px 80px rgba(0,0,0,.18)}.modal h3{margin:0 0 15px}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:grid;gap:5px}.field label{font-size:12px;color:var(--muted);font-weight:720}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #dfe3ea;border-radius:11px;background:#fff;outline:none}textarea{min-height:72px;resize:vertical}.modalActions{display:flex;justify-content:flex-end;gap:7px;margin-top:14px}.mealItem{display:grid;grid-template-columns:1fr 110px 40px;gap:7px;margin-top:7px}.summary{display:flex;justify-content:space-between;padding:10px 11px;border-radius:11px;background:#f6f8fb;margin-top:8px;font-size:13px}
+.chartCard{background:#fff;border-radius:22px;padding:18px 18px 14px;box-shadow:var(--shadow);margin-bottom:16px;border:1px solid rgba(229,232,239,.7)}.chartCard .sectionTitle{margin-bottom:4px}.chartMeta{font-size:12px;color:var(--muted);margin-bottom:8px}canvas{display:block;width:100%;height:270px}
+.dday{font-size:20px;font-weight:850;color:var(--accent)}.ddayPast{color:var(--muted)}.badge{padding:5px 8px;border-radius:999px;background:#fff2db;color:#8b621b;font-size:11px}
+.widgetPreview{width:min(360px,100%);min-height:168px;border-radius:27px;background:#171a22;color:#fff;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.18);background-size:cover;background-position:center;position:relative;overflow:hidden}.widgetPreview::before{content:"";position:absolute;inset:0;background:rgba(12,16,24,.48)}.widgetPreview>*{position:relative;z-index:1}.widgetPreview .top{display:flex;justify-content:space-between;color:#c8ced9;font-size:12px}.widgetPreview .main{display:flex;justify-content:space-between;align-items:end;margin-top:20px}.widgetPreview .title{font-size:18px;font-weight:800}.widgetPreview .num{font-size:35px;font-weight:900}
+.profileCard{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:11px;margin-bottom:9px}.profileCard img{width:72px;height:72px;border-radius:16px;object-fit:cover;background:#edf0f5}
+.note{font-size:12px;color:var(--muted)}.empty{padding:20px;text-align:center;color:var(--muted)}.milestoneGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.milestone{border:1px solid var(--line);border-radius:15px;padding:14px}.milestone strong{display:block;font-size:18px}.milestone .date{margin-top:6px}.milestone .state{margin-top:5px;font-size:12px;color:var(--muted)}
+@media(max-width:900px){.shell{grid-template-columns:1fr;padding:11px}.side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;border-radius:18px 18px 0 0;z-index:30;display:flex;gap:4px;padding:7px;overflow:auto}.brand,.petSwitch{display:none}.nav{margin:0;text-align:center;white-space:nowrap;padding:10px}.main{padding-bottom:72px}.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){.hero{grid-template-columns:1fr;text-align:center}.avatar{margin:auto;width:135px;height:135px}.chips{justify-content:center}.form2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.record{grid-template-columns:1fr}}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<meta name="theme-color" content="#4d78ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="반려견 건강">
+<meta name="format-detection" content="telephone=yes">
+
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand">반려견 건강관리<small>iPhone PWA v0.5</small></div>
+ <div id="petSwitch" class="petSwitch"></div>
+ <button class="nav active" data-view="home">오늘</button>
+ <button class="nav" data-view="records">기록</button>
+ <button class="nav" data-view="analysis">분석</button>
+ <button class="nav" data-view="medical">의료</button>
+ <button class="nav" data-view="dday">성장 D-day</button>
+ <button class="nav" data-view="profile">프로필</button>
+</aside>
+<main class="main">
+<div class="card" style="margin-bottom:15px;padding:12px 15px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div>
+      <strong>현재 반려견</strong>
+      <div class="note">선택한 아이의 기록만 표시됩니다.</div>
+    </div>
+    <select id="topPetSelect" style="width:auto;min-width:180px" onchange="switchPet(this.value)"></select>
+  </div>
+</div>
+
+<section id="home" class="view active">
+ <div class="hero">
+  <div class="avatar"><img id="heroPhoto"><button onclick="quickPhoto.click()">사진 변경</button><input id="quickPhoto" type="file" accept="image/*" hidden></div>
+  <div>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+      <div><h1 id="heroName"></h1><div id="heroChips" class="chips"></div></div>
+      <button class="btn secondary" onclick="openPet(pet().id)">프로필 수정</button>
+    </div>
+    <div class="note" style="margin-top:10px">반려동물을 전환하면 해당 아이의 기록·의료·성장일수만 표시됩니다.</div>
+  </div>
+ </div>
+ <div class="grid4">
+  <div class="card metric"><div class="k">태어난 지</div><div class="v" id="mAgeDays"></div><div class="s" id="mAgeText"></div></div>
+  <div class="card metric"><div class="k">최근 체중</div><div class="v" id="mWeight"></div><div class="s" id="mWeightSub"></div></div>
+  <div class="card metric"><div class="k">오늘 섭취량</div><div class="v" id="mFood"></div><div class="s" id="mFoodSub"></div></div>
+  <div class="card metric"><div class="k">오늘 대변</div><div class="v" id="mStool"></div><div class="s" id="mStoolSub"></div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="sectionTitle"><h2>오늘 약·영양제</h2><button class="btn secondary" onclick="go('medical')">관리</button></div><div id="homeChecklist" class="rows"></div></div>
+  <div class="card"><div class="sectionTitle"><h2>다음 성장 기념일</h2><button class="btn secondary" onclick="go('dday')">전체 보기</button></div><div id="homeDday"></div></div>
+ </div>
+ <div class="grid2">
+  <div class="card">
+    <div class="sectionTitle">
+      <h2>iOS 위젯 미리보기</h2>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn secondary" onclick="widgetPhotoInput.click()">배경사진 선택</button>
+        <button class="btn secondary" onclick="clearWidgetPhoto()">배경 초기화</button>
+        <span class="badge">WidgetKit</span>
+      </div>
+    </div>
+    <input id="widgetPhotoInput" type="file" accept="image/*" hidden>
+    <div id="widgetMount"></div>
+    <div class="note" style="margin-top:10px">위젯 배경사진은 프로필 사진과 별도로 저장됩니다. 최종 iOS 앱에서는 WidgetKit 위젯에 동일한 방식으로 적용할 수 있습니다.</div>
+  </div>
+  <div class="card"><div class="sectionTitle"><h2>응급 연락</h2></div><div id="emergencyHome"></div></div>
+ </div>
+</section>
+
+<section id="records" class="view">
+ <div class="toolbar"><h1>기록</h1><button class="btn" onclick="openRecord()">+ 기록 추가</button></div>
+ <div class="card"><div class="tabs"><button class="tab active" data-filter="all">전체</button><button class="tab" data-filter="meal">식사</button><button class="tab" data-filter="weight">체중</button><button class="tab" data-filter="stool">배변</button><button class="tab" data-filter="symptom">증상</button></div><div id="recordList"></div></div>
+</section>
+
+<section id="analysis" class="view">
+ <div class="toolbar"><h1>분석</h1><span id="analysisPet"></span></div>
+ <div class="chartCard"><div class="sectionTitle"><h2>체중</h2><span>kg</span></div><div class="chartMeta">측정일별 체중 변화 · 기록 없는 날짜는 점 없이 날짜 축만 유지</div><canvas id="weightChart"></canvas></div>
+ <div class="chartCard"><div class="sectionTitle"><h2>실제 사료 섭취량</h2><span>g/day</span></div><div class="chartMeta">하루 총 실제 섭취량 · 기록 없는 날짜는 점 없이 날짜 축만 유지</div><canvas id="foodChart"></canvas></div>
+ <div class="chartCard"><div class="sectionTitle"><h2>배변 횟수</h2><span>회/day</span></div><div class="chartMeta">일별 총 배변 횟수</div><canvas id="stoolChart"></canvas></div>
+ <div class="chartCard"><div class="sectionTitle"><h2>기침 횟수</h2><span>회/day</span></div><div class="chartMeta">기록된 일별 기침 횟수</div><canvas id="coughChart"></canvas></div>
+</section>
+
+<section id="medical" class="view">
+ <div class="toolbar"><h1>의료</h1><div><button class="btn secondary" onclick="openRoutine()">+ 약·영양제</button> <button class="btn" onclick="openMedical()">+ 진료</button></div></div>
+ <div class="grid2">
+  <div class="card"><div class="sectionTitle"><h2>약·영양제 관리</h2></div><div id="routineList"></div></div>
+  <div class="card"><div class="sectionTitle"><h2>오늘 체크리스트</h2><span id="checkStatus"></span></div><div id="medicalChecklist" class="rows"></div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="sectionTitle"><h2>최근 14일 누락</h2></div><div id="missedList" class="rows"></div></div>
+  <div class="card"><div class="sectionTitle"><h2>심장사상충</h2><span class="badge">매월 1일</span></div><div id="heartwormBox"></div></div>
+ </div>
+ <div class="card" style="margin-top:15px"><div class="sectionTitle"><h2>진료 기록</h2></div><div id="medicalList"></div></div>
+</section>
+
+<section id="dday" class="view">
+ <div class="toolbar"><h1>성장 D-day</h1><span id="ageHeadline"></span></div>
+ <div class="grid2">
+   <div class="card"><div class="sectionTitle"><h2>현재 성장일수</h2></div><div id="ageSummary"></div></div>
+   <div class="card"><div class="sectionTitle"><h2>다음 기념일</h2></div><div id="nextMilestone"></div></div>
+ </div>
+ <div class="card" style="margin-top:15px"><div class="sectionTitle"><h2>성장 기념일</h2><span>생년월일 기준 자동 계산</span></div><div id="milestoneGrid" class="milestoneGrid"></div></div>
+</section>
+
+<section id="profile" class="view">
+ <div class="toolbar"><h1>프로필</h1><button class="btn" onclick="openPet()">+ 반려견 추가</button></div>
+ <div class="card" style="margin-bottom:15px">
+   <div class="sectionTitle"><h2>현재 반려견</h2><button class="btn secondary" onclick="openPet(pet().id)">현재 프로필 수정</button></div>
+   <div id="currentProfileSummary"></div>
+ </div>
+ <div class="card">
+   <div class="sectionTitle"><h2>등록된 반려견</h2></div>
+   <div id="profileList"></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+   <div class="sectionTitle"><h2>앱 설치·데이터</h2><span class="badge">PWA</span></div>
+   <div class="rows">
+     <div class="row"><div><strong>홈 화면 설치</strong><small>iPhone Safari → 공유 → 홈 화면에 추가</small></div><span>앱처럼 실행</span></div>
+     <div class="row"><div><strong>저장 위치</strong><small>건강 기록은 현재 iPhone/브라우저의 로컬 저장공간에 저장됩니다.</small></div><span>서버 저장 없음</span></div>
+     <div class="row"><div><strong>오프라인</strong><small>한 번 접속 후 앱 파일이 캐시되면 인터넷 없이도 열 수 있습니다.</small></div><span>지원</span></div>
+     <div class="row"><div><strong>저장공간 보호</strong><small id="storageInfo">저장공간 확인 중...</small></div><button class="btn secondary" onclick="requestPersistentStorage()">보호 요청</button></div>
+     <div class="row"><div><strong>전체 백업</strong><small>프로필·기록·체크리스트와 첨부 사진/동영상을 한 파일로 저장합니다.</small></div><button class="btn secondary" onclick="exportBackup()">백업 저장</button></div>
+     <div class="row"><div><strong>백업 복원</strong><small>백업 파일을 선택하면 현재 데이터를 교체합니다.</small></div><button class="btn secondary" onclick="backupImportInput.click()">복원</button></div>
+   </div>
+   <input id="backupImportInput" type="file" accept="application/json,.json" hidden onchange="importBackupFile()">
+ </div>
+</section>
+
+</main>
+</div>
+
+<div id="recordModal" class="modalBack"><div class="modal">
+ <h3 id="recordTitle">기록 추가</h3><input id="recordEditId" type="hidden">
+ <div class="form2"><div class="field"><label>종류</label><select id="rType" onchange="syncRecordForm()"><option value="meal">식사</option><option value="weight">체중</option><option value="stool">배변</option><option value="symptom">증상</option></select></div><div class="field"><label>날짜</label><input id="rDate" type="date"></div></div>
+ <div id="mealForm"><div class="field" style="margin-top:10px"><label>사료별 급여량</label></div><div id="mealItems"></div><button class="btn secondary" style="margin-top:7px" onclick="addMealItem()">+ 사료 추가</button><div class="form2" style="margin-top:10px"><div class="field"><label>남은 양(g)</label><input id="mealRemain" type="number" min="0" value="0" oninput="mealSummary()"></div><div class="field"><label>식사</label><select id="mealSlot"><option>아침</option><option>점심</option><option>저녁</option><option>간식</option></select></div></div><div class="summary"><span>총 급여</span><strong id="mealTotal"></strong></div><div class="summary"><span>실제 섭취</span><strong id="mealConsumed"></strong></div></div>
+ <div id="weightForm" style="display:none;margin-top:10px"><div class="field"><label>체중(kg)</label><input id="weightValue" type="number" step="0.01"></div></div>
+ <div id="stoolForm" style="display:none;margin-top:10px"><div class="form2"><div class="field"><label>횟수</label><input id="stoolCount" type="number" min="0" value="1"></div><div class="field"><label>상태</label><select id="stoolState"><option>정상</option><option>단단함</option><option>무름</option><option>설사</option><option>점액</option><option>혈변</option></select></div></div></div>
+ <div id="symptomForm" style="display:none;margin-top:10px"><div class="form2"><div class="field"><label>증상</label><select id="symptomName"><option>기침</option><option>재채기</option><option>구토</option><option>눈물</option><option>눈곱</option><option>귀 긁음</option><option>귀 냄새</option><option>귀지</option><option>발 핥음</option><option>식욕 감소</option><option>무기력</option></select></div><div class="field"><label>횟수</label><input id="symptomCount" type="number" min="0" value="1"></div></div></div>
+ <div id="mediaForm" style="display:none;margin-top:10px"><div class="field"><label>사진·동영상 첨부</label><input id="mediaInput" type="file" accept="image/*,video/*" multiple onchange="selectMedia()"></div><div id="editMediaGrid" class="mediaGrid"></div><div class="note">사진·동영상은 기록 데이터와 분리해 기기 내부 IndexedDB에 저장합니다. 사진은 자동 축소합니다.</div></div>
+ <div class="field" style="margin-top:10px"><label>메모</label><textarea id="rNote"></textarea></div>
+ <div class="modalActions"><button class="btn secondary" onclick="cancelRecordEdit()">취소</button><button class="btn" onclick="saveRecord()">저장</button></div>
+</div></div>
+
+<div id="routineModal" class="modalBack"><div class="modal">
+ <h3 id="routineTitle">약·영양제</h3><input id="routineId" type="hidden">
+ <div class="form2"><div class="field"><label>구분</label><select id="routineType"><option>영양제</option><option>약</option><option>예방약</option></select></div><div class="field"><label>이름</label><input id="routineName"></div><div class="field"><label>1회 급여량</label><input id="routineDose"></div><div class="field"><label>반복</label><select id="routineSchedule" onchange="routineDayField.style.display=this.value==='monthly'?'grid':'none'"><option value="daily">매일</option><option value="monthly">매월</option></select></div><div class="field" id="routineDayField"><label>매월 날짜</label><input id="routineDay" type="number" min="1" max="28" value="1"></div><div class="field"><label>시작일</label><input id="routineStart" type="date"></div><div class="field"><label>상태</label><select id="routineActive"><option value="true">사용 중</option><option value="false">중단</option></select></div></div>
+ <div class="field" style="margin-top:10px"><label>메모</label><textarea id="routineNote"></textarea></div>
+ <div class="modalActions"><button class="btn secondary" onclick="closeModal('routineModal')">취소</button><button class="btn" onclick="saveRoutine()">저장</button></div>
+</div></div>
+
+<div id="medicalModal" class="modalBack"><div class="modal">
+ <h3 id="medicalTitle">진료 기록</h3><input id="medId" type="hidden">
+ <div class="form2"><div class="field"><label>진료일</label><input id="medDate" type="date"></div><div class="field"><label>병원</label><input id="medHospital"></div><div class="field"><label>방문 이유</label><input id="medReason"></div><div class="field"><label>진단/소견</label><input id="medDx"></div></div>
+ <div class="field" style="margin-top:10px"><label>메모</label><textarea id="medNote"></textarea></div>
+ <div class="field" style="margin-top:10px"><label>영수증 사진</label><input id="medReceiptInput" type="file" accept="image/*" multiple onchange="selectMedicalReceipts()"></div>
+ <div id="medReceiptGrid" class="mediaGrid"></div>
+ <div class="note">영수증 사진은 기기 내부 IndexedDB에 저장되며 전체 백업에 함께 포함됩니다.</div>
+ <div class="modalActions"><button class="btn secondary" onclick="cancelMedicalEdit()">취소</button><button class="btn" onclick="saveMedical()">저장</button></div>
+</div></div>
+
+<div id="receiptViewer" class="modalBack"><div class="modal">
+ <h3>영수증</h3>
+ <img id="receiptViewerImg" alt="영수증 사진" style="width:100%;max-height:70vh;object-fit:contain;border-radius:12px;background:#111">
+ <div class="modalActions"><button class="btn secondary" onclick="closeModal('receiptViewer')">닫기</button></div>
+</div></div>
+
+<div id="petModal" class="modalBack"><div class="modal">
+ <h3 id="petTitle">반려견 프로필</h3><input id="petId" type="hidden">
+ <div class="form2"><div class="field"><label>이름</label><input id="petName"></div><div class="field"><label>생년월일</label><input id="petBirth" type="date"></div><div class="field"><label>품종</label><input id="petBreed"></div><div class="field"><label>성별</label><select id="petSex"><option>수컷</option><option>암컷</option></select></div><div class="field"><label>중성화</label><select id="petNeutered"><option>미실시</option><option>실시</option></select></div><div class="field"><label>응급 동물병원</label><input id="petHospital"></div><div class="field"><label>병원 전화번호</label><input id="petPhone"></div><div class="field"><label>사진</label><input id="petPhotoInput" type="file" accept="image/*" onchange="selectPetPhoto()"></div></div><div class="field" style="margin-top:10px"><label>특이사항</label><textarea id="petNote"></textarea></div><div id="petPhotoPreview" class="mediaGrid"></div>
+ <div class="modalActions"><button class="btn secondary" onclick="cancelPetEdit()">취소</button><button class="btn" onclick="savePet()">저장</button></div>
+</div></div>
+
+<script>
+
+const KEY='pet-health-v6';
+const MEDIA_DB='pet-health-media-v2';
+const MEDIA_STORE='media';
+let mediaURLCache={};
+let newMediaIDsDuringEdit=new Set();
+let editingOriginalMediaIDs=new Set();
+
+function openMediaDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open(MEDIA_DB,1);
+    req.onupgradeneeded=()=>{
+      const db=req.result;
+      if(!db.objectStoreNames.contains(MEDIA_STORE)){
+        db.createObjectStore(MEDIA_STORE,{keyPath:'id'});
+      }
+    };
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function idbPutMedia(item){
+  const db=await openMediaDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(MEDIA_STORE,'readwrite');
+    tx.objectStore(MEDIA_STORE).put(item);
+    tx.oncomplete=()=>resolve(item);
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+async function idbGetAllMedia(){
+  const db=await openMediaDB();
+  return new Promise((resolve,reject)=>{
+    const req=db.transaction(MEDIA_STORE,'readonly').objectStore(MEDIA_STORE).getAll();
+    req.onsuccess=()=>resolve(req.result||[]);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function idbDeleteMedia(id){
+  const db=await openMediaDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(MEDIA_STORE,'readwrite');
+    tx.objectStore(MEDIA_STORE).delete(id);
+    tx.oncomplete=()=>{
+      if(mediaURLCache[id]) URL.revokeObjectURL(mediaURLCache[id]);
+      delete mediaURLCache[id];
+      resolve();
+    };
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+async function idbClearMedia(){
+  const db=await openMediaDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(MEDIA_STORE,'readwrite');
+    tx.objectStore(MEDIA_STORE).clear();
+    tx.oncomplete=()=>{
+      Object.values(mediaURLCache).forEach(url=>URL.revokeObjectURL(url));
+      mediaURLCache={};
+      resolve();
+    };
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+function dataURLToBlob(dataURL){
+  const [head,body]=dataURL.split(',');
+  const mime=(head.match(/data:([^;]+)/)||[])[1]||'application/octet-stream';
+  const binary=atob(body);
+  const bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+  return new Blob([bytes],{type:mime});
+}
+function blobToDataURL(blob){
+  return new Promise((resolve,reject)=>{
+    const fr=new FileReader();
+    fr.onload=()=>resolve(fr.result);
+    fr.onerror=()=>reject(fr.error);
+    fr.readAsDataURL(blob);
+  });
+}
+function mediaSrc(media){
+  if(!media) return '';
+  if(media.data) return media.data; // migration fallback
+  return mediaURLCache[media.id]||'';
+}
+
+function isMediaRef(value){
+  return !!(value && typeof value==='object' && value.id);
+}
+function profileMediaSrc(value){
+  if(!value) return '';
+  if(typeof value==='string') return value;
+  return mediaSrc(value);
+}
+function sameMediaRef(a,b){
+  return isMediaRef(a)&&isMediaRef(b)&&a.id===b.id;
+}
+
+function renderPetPhotoPreview(){
+  const src=profileMediaSrc(pendingPetPhoto)||IRU_PHOTO;
+  petPhotoPreview.innerHTML=`<div class="mediaItem"><img src="${src}" alt="프로필 사진 미리보기"></div>`;
+}
+async function warmMediaCache(){
+  const items=await idbGetAllMedia();
+  Object.values(mediaURLCache).forEach(url=>URL.revokeObjectURL(url));
+  mediaURLCache={};
+  for(const item of items){
+    mediaURLCache[item.id]=URL.createObjectURL(item.blob);
+  }
+}
+async function migrateLegacyMedia(){
+  let changed=false;
+  const migrated=new Map();
+
+  async function migratePhoto(value,name){
+    if(!(typeof value==='string' && value.startsWith('data:'))) return value;
+    if(migrated.has(value)) return migrated.get(value);
+    const blob=dataURLToBlob(value);
+    const ref={id:uid(),name:name||'사진',type:blob.type||'image/jpeg'};
+    await idbPutMedia({id:ref.id,name:ref.name,type:ref.type,blob,createdAt:new Date().toISOString()});
+    migrated.set(value,ref);
+    changed=true;
+    return ref;
+  }
+
+  for(const p of (data?.pets||[])){
+    p.profile.photo=await migratePhoto(p.profile.photo,`${p.profile.name||'반려견'}_프로필`);
+    p.profile.widgetPhoto=await migratePhoto(p.profile.widgetPhoto,`${p.profile.name||'반려견'}_위젯`);
+
+    for(const r of (p.records||[])){
+      for(let i=0;i<(r.attachments||[]).length;i++){
+        const m=r.attachments[i];
+        if(m.data && typeof m.data==='string' && m.data.startsWith('data:')){
+          const blob=dataURLToBlob(m.data);
+          await idbPutMedia({
+            id:m.id,
+            name:m.name||'첨부파일',
+            type:m.type||blob.type,
+            blob,
+            createdAt:new Date().toISOString()
+          });
+          r.attachments[i]={id:m.id,name:m.name||'첨부파일',type:m.type||blob.type};
+          changed=true;
+        }
+      }
+    }
+  }
+  if(changed) saveRaw(data);
+}
+async function compressImageToBlob(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((resolve,reject)=>{
+      const im=new Image();
+      im.onload=()=>resolve(im);
+      im.onerror=reject;
+      im.src=url;
+    });
+    let w=img.width,h=img.height;
+    const scale=Math.min(1,1800/Math.max(w,h));
+    w=Math.max(1,Math.round(w*scale));
+    h=Math.max(1,Math.round(h*scale));
+    const c=document.createElement('canvas');
+    c.width=w;c.height=h;
+    c.getContext('2d').drawImage(img,0,0,w,h);
+    return await new Promise((resolve,reject)=>{
+      c.toBlob(blob=>blob?resolve(blob):reject(new Error('사진 압축 실패')),'image/jpeg',0.84);
+    });
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+const DEMO_VIDEO="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAAIZnJlZQAAKYNtZGF0AAACVAYF//9Q3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTAgcmVmPTEgZGVibG9jaz0wOjA6MCBhbmFseXNlPTA6MCBtZT1kaWEgc3VibWU9MCBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0wIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MCA4eDhkY3Q9MCBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0wIHRocmVhZHM9NiBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTAgd2VpZ2h0cD0wIGtleWludD0yNTAga2V5aW50X21pbj0xMiBzY2VuZWN1dD0wIGludHJhX3JlZnJlc2g9MCByYz1jcmYgbWJ0cmVlPTAgY3JmPTM0LjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MACAAAALXWWIhDomKAAIQMm4jBwABANABOIAEWIAAIBYAaGMABJtJNtpJsX//ADNi/MHv3CthCRPgTGbDcAIaijA+YT+BdQAGIjEoa7TpoXRcKQBgerzsAMD1edoxzzN8CMc8zfADDmDnmb4AYfwwE4BgIAA5QCAAeCIJmNtXf6b3MVbFoWgBa4U49kEX+OxVJSJJdiokpECAeiQQDyz4oAAgexoABhDQABCAROIwcAAQDAAXiAAjRAABAKADybk3EYoAAhqRwABCRjgAGpOIwcAAQDAAXiAAiRAABAKADxG95NwxgAJNDV2VHYPxhoBsAZWus7fj3LI3wAxla6zsZuWRvgf4ytdZ2+EAkKAIEAAaAcYASgDm0JzHr4CRvn0oYdVJBYNMl4xfvjsF8AC0RiVFZ3YAC+BH77409NMNVbRtlmRHLMTHEb4HlRHLKiOX4UAD4ECAQABAKQAJ+BEkRr7eHCgo8gHBzG+PEYOAAIBoAJxAAixAABALADRGvSarddObhkkAD8jSDINe+WS/99qqgED1f9eAGNqLMftAsff//r+VK09hmpgA/u0md/mBQVVUNDKwgCBhU1aHN5wTAbYyQ5AJv8Y2o2ZqENDEfgLMwOWiHWfAAz4uWmcUABtXTl5Ounrpy8hNLFO7v+DoYZwF+IfIh4QUqTf/3IAZmPoh79y88qAH9U0jv83Kqqjbpr57nkAdaaDHzwNQDDhFEGTDTd+3gTXaDRqwbTRguUiwFO0ch5UHvB9HMEqCjm9snNyPXXXC2ABcwkWlFYqFtZr+AH92kx3+b5WnsGamAGB6vOwYBwlBFgi+00C+sGtNABz0SMdRDkLipa/IAaz4LYBd/8CGmZc4H5eP/7/3eIIEx8sQJiDiBMfCCzMEAAVBSy577Tf+lJEiFEQ54cnT109ddPXT09dPC6/jK11nb/+3/i/mz4WcCyFkRh3qUab/eGJu7O3lWmgY+eP8bdNPnv8AMvzuB7z+ESGUIAAiFGOAQik895s0DXcYS+NCHhRN54UvCvhQDNn3rrrrhZwAOE9rsJx8NWI7+8M+TvPeeyADbnAAxlLM9Cyr44h+WoolVoskIrmSEVzAkATBAsAg2LfyTTgAwhn6ARGQL/z0gPAFuEeunrp666eunp66enhYkAChuJE9xcjuxSJ//6GBzFZJvJDAVz/h2ArkOwFcACfIekqqLV4LD4sxayKm/QAoY6gWAcaM3WZUL8aMVX388GeDFBrrrrhJwAWTEdyAp6UnHHq9DgcAAyHVc/gAcKeRgBj/WkRABAMwH0tPXT109ddPXT09dPMoACAACAOAOHly5csXLlixcsWLLDgAHI4AAga2oACAGGLLKAUNusnTt07d55Jaeuunp66eunrrp66enrp6cABADDlFFFllFFllFFFkrAAQAwxRRZRZZZZRZRRRK6euuOcACMAySuiNWVf+AE6eEpTEP6vSAAQ59z/T109dPXXT109PXT09ddPXXCzgAXjotdBIYY4gVM+/oAT5j8kUIyqxOjgUpTAbUb6vB/wlawkAy0K9XpABCHXPgIGzqGO9APxhF4AyDRzRieunrp666eunp66eLUABADDllllhSaaaaZIkmSECyEAAKhUJJkSTODwBmQeAMzhfAARGAXCgMHV0WeRMvJ9dPwAvg7CEQoCvXN/g9wUhCqUBXrm8BuLeZ7H1UMDCcEICG0STPB4AzPT08LYAoD84AH0AiawOkOWHSHLw6IssOIiy//wOABgcDgACAHAAw1LVS/A6Ryw6jl+F1AGqWBqEmusu4h0Hvf8DmGBzDdpt9NYXUACEDjR2OwBcEHRjnMnMhne6gPeeKumxfgggzS//w0XQZCHIEn2h/efQQNy8VMauBN33wyoBXg1CKtul3CzLK3L/8DmMDmH1CE1+0sLqCUo0l/aNv+ZAcMP6aaqGcCcEAAQBfVWB0Tyw6Q5eHSHLDpHL//CAEwI8IgACAAATQOQySw5GSX4HmUsPMUuZFqCUKNJGQHMf2mimpkLqAoAAQFOFyLaGpeVuWVuX/8IYZggACApgu1m0G3LnC6gXeo9vbb/wMOF93+LUHVgGHEMUXS7d+GMB6AAIA0tgxKWUSl5RUsoqX/+ECAUJgECI5oHSOWHSOXdgeZSw8xS/C6gja7f6f+BnLt0dl3/DOAJgYK6tVXzH5+MFdAPMug/P7fj+/n7+/v7+/hAEVpwYN0OIiyw6J5fgeZS+4XUAdnASCqshkhnCuWS5f/wM5AYcVCYW2Oy+F1AFacBIFmtpoal6qWUVL/+BhxAYcJsu+28M4AgAAjbIH/QubbaaKNLbbaaaabrbbrrbbCAAucCBBBB1AOInlhxE8vwPG0sPMpfYXUEwDzVX7CYX+MUBhxf7uF8ACAMPP14A8Aw+NQAhNsrYwbDNVm4P3QOQE4ksOE4kv/+GBUgEgMWAA1bUQa8zNy/wAa5RxA1IN+vssvuwuoIgWJJf0i7/xAw4vt0u3YtR5kB8MRS6sI5nC2AOgBlFY1+d/4OgjIOgjODoEZBxARkRkIBKsG3LKzl4Hhmlh4ySws4A6AASlDlFvzv/BxAIyDiARnBxAEZBxACMiCSEC6ypHLDpDl4eYUsPMUsLOAIgC+DlWW/P/BwQQyDggxnB0CMg4gIyDiJCFjh0g5ZWcvKJSypHLCzgCCCVDmcV+f+DiARkHEAjOJJkSTIUPmCAYZcqRyw4ggsvDpByw5BjSwsoD2hy3/iSZEkziZkWzRIH+qt050LOA4ARWEy3/g6BGQdAjODoIyDoIyIAAjIMAabgcEQuWHBELl4HEIWWHEEPLC6gkSDqf/b22xpg8f6rWOywsoAegWnFZRI6/8SEyJCZwcQCMg4gEZBkgJQQfTLq26B42li1CJKgGQF7vGbfhdRJ//09NMRAo7d1Usly9JILOAcFnpKP/EAmRAJnEAmRAJkQAnQgAmWHhiSw5DEl4HEIWWHEIWWLUaTIMir3aDFS9uws4AhNMjQn5/4PDMg8GZ2xVgYANHCFkWHCKVLDkGNLwOIQsuMLOAOA2M+fnf+ITIgTOIBMiATIgARUVYcgwksOEUiXm0K5YWUAcABsEap+d/4PDMg8GZweBmQeBmQZFBkF4za92m0LOA4kYFLf+ITIgTOIEyIEyIAEdCACMsDkGElhyDCS8DiCHlhxCFlhZwA8hrUIVRB1/4hMirwBLW0B/rxZAMyFCpxAFhw5BjSxQRU+HQjywBiVdMM2AXcAPm9EYMMOv/p4gEyIBMg5GgoXfKJSw8ZJeQQYSWUSlhdQaIEg/+nppjGIhfu7tJcsLqGjLf+mnpweOOHVIu9RtEZbGmODazOGwFMHMQGwuoAEIAaqKQpAuEEleAOtNAx88f4Af1TSHf5vjK11nb4QLOgQABYHEM4FniDS1/AH+rYFpwoz/voxfvjsFnAAREZGRGQPsrFP/8Ym7s7eYmOI3wBibuzt/CrIIBK2+Aqcjg/g+4cw9EkX+PFOKiGABjn/du51VpnE1I0DEla2sU6YkccA5lV/OvopwfccBib/NZFtYWcABJtJNtpJ5f/8AWpJjcx6AMBDEhP4EwZsNzAB83JGA1Ed+YMkgAKIyHupCh7wjycA/u0s7/MAger+7f7//3Yx2fTs4Xl7ed/mGOMdnZ2dnZwwFAKBABIQIEeTZume9fvN9HvAI8iZ5gbG3vj+PoKRSV+/eKceoNGIj/8yqnVeta66euGcZkFpB0rncmJjib4C8mJu7+v5IRvclVVQ6N7kh0b3JChvAgBAQRci78fDPABldpzJtR+v0IGRIrietU9ddPT09dcLOABFa6ABA8TISQ8AWpJjcx63Y87HzsTsCAAI0CgABAKAD28BtrBVkQrkGkigQ3Zh6SACINuCOR2p6evAAAA/UGaIKgFDBR4KPwWdVVVVVVSoYrBh+Ci973pVgo8GH4I973+pl/UyfURScFH4KLu7u7uZDawUfgs5ru7uW3dzIywQVbgg/BRVVXVURSwcfqJav1w3wR59g6EVlkARxn/gKJimz8N8BItJx4hBHZCsCTIsIw3PACszsIwvg9+JhzwYCzJCUj/gBLNCpXI27T4Jru7u+NxrwYfqOfwx4Q/DfBI67B4yMkHZ49/wEdIfDz1w54MAWZISl8NcKwBlJYbmb7Xq3wx4AytMUL17gqTS78qA7FgSPU848AYQGxkdwebG+9t4b8GhdkgC/tRNld5+EOEFTEh6qthZl9MFMAAAAF3QZpASgFDBh4MPwpxryr22zEi8vFxcsyzFMUxihLWCj8FfZmty24rcVuKzISawUeBAqmDwxe+tQM6AFbu/4ED8ElVVRElHBBBJWt+Cj8KcGdkt9qmqpqWyxisVlssYrFGZDawUfjeDf517kIlstisVistijFdEUvLqXgw8FFY3wV9GbFlVFxepUIpYIPzxiszav/rXE1f4b4ErJpMQghWWAs/DjT+APxmFtnhGH61rMRADryYLCy99uKWEtWAx1YeAE0x+EY6p9/hztAQw+STIQyHxPeAFVClKpEB5RFXODGFb31qOfd6f4KK9wQxutVVVqlVcYU4tm3/Prm1P8RVvhvgEbTap4iDMyAFCdLDen8BHRB0PPXDnAIWT1LxEGZlEIRI/DJufADUKWFFIwHvV3wxx1kHEBBWWAx9km+veAKEjyYJFlfPQ8AcBchh/ngYldPj33hvpA0AlZCwA38G3L8ylDVtd566jG/iF4Zwkfz8dxV61rLAAAABjkGaYFoCn3ivBR3vcE0FHgwqmXjeciOtd5EtimWYpimXl4uLlQxQ1LdvNpTXgw/G8uPiJENMs7u9270S15TQ1L+CDwcV74J7u00tYik+CPWpk+G9aiKXMaHZf/BR4MPwWc9C4KMVijFGWMtijFY2hFLBh+Cvw0ywoyxijFHWoDRtYKOPUERbSQxQGFioLLo7Le/BBWpbVVF1kXUqESX1l3wUfhy7u4k0+XUv/gk4wACrgApx4b4Du3Jx4hAhWRhCpvDg0/gB3cY2wHfgphTe7u73YIbKx3trRorBgEQxxDhcy5EAERCBVYHEEPLDiEPLwPGaWHjJL83VfVnzxgV8al1fgQKjtwUwQ1rHD/1w3wCFSfIPEQMRkVBLSwY0vwJiQ/c9REOcBNIzKtREGIyKggWYv8ADMKxIszilZiPBBDHZABs8jAsL17GM7SN9e8AUJNCwJBap5ddxgBSx2GIdweFXTuLbw32DA6BHZZBreaPzxTWZi3a/BBWvgn3vdpoT7+IWOghm8XwQ3+6kPwpAAAADdEGagHp9S1cP4TsPlgnYfLbn3n8aaqmq1TVU1ckDBXkpP/hFa+tfXX1v9b//9X//wgPwicfLfY/hE4+WcfwicfLfwR3ggGOTnX1lL1LfEbw/D4xoHvvofHxvgAsW9s6/XWJXOud8/LwSTgvHgUsvrKXivG4FcCwTtnwxz7jUv8653z+d8/n87zBxfwBD81zkz/+j/wAzN98n3/E6TD5aUyJFKdCxmwmcdeJeEpnh14/h9D5asL/qnz+d8/nfP5+I4TzRx148dC/rAv5eCbezY4dh8DozWd8/nfP53z8cPcylaKinhPCd8/nfP53j+CPHwu7NZ3z+d8/neP4Tw5C/qoLuEDD5bnfP53z+d4nq/xXHQsZWhYynQ+XcFHgo/Cm5KJcsmh1/dhA2KZZimKZfF4JYlrBhBLd6Tv9htQFkaESWXW//wXhIs6RjWmJ6s4KJq1+Xe/hzWoiSKvIZn/BgEMOKCV1Rl0dl62Wtl//CmxFTYWZb2mn4KAhwYBANeNNSpSSTT/hAbxjcsMVy2V/kTLFjLBijFGWMsGKMUY2hFIxo5mPLo7L3gwCB6pJJp/hBQCubSqQpsTC7Y7Le8FHggr74UxwPCHctQwe9/bayXi6yLqopQiS88S0+XS74ECCTd3FjMv+r/C1a1gDKZtR9eTgjFgfIXMKmeFH/gDWjGTP8/wtve4AzmZkJWXiBACArIKnhALkbAQ2YsO/ACVBl3EIE5T74bUIno/8W09OaGiH6U3dzcoyrhve059lbFXgpjaqqqqrWqinJg4GL3jqt7xKZSwKFRwdhxQapB/7CMZzGTGQyYCjt3GZBX0dvwRXvd8FHMGghYCT3ghGnPvhvgMQ6JtdeIIDGZClhC0sKmX4AcHshH4HfiII+rvxMP3veq8DwGGZAhhCJlw3pw9lL2BgBLMRuK0hW7WEK/Pjaqq1qqpABsLkYAmD9eqDt5MyIa6veAIhJoLALWyp5Cb9XYAN4hlsEQ9K/BGU5GjS2DCFq1rAQpiR61ECAQdkLAIpj6xez6KDMxJzDEr7v9a4Yhfe97iH1VNyjL/4heCn8Lx4FLxqBSE8fDHX/42P24L+WZMPlpcfMmHy31BTVl9exC8FP+MX3BDN4TuPlOCG/U0PB4V4eHBjXv0fz+d8X3fJCLD4z/0d7O+fzvn86/JCdx8p/o73AAAABtUGaoHoM9egIiCjwYVb4f416osxcUxeK4rKIhNeQymvBR8CCGIvC30V7iAACAwAAIBqCQAHgDAchklhyGSWHBY8sOIjywOkcsrcsHmKUD7KowUfqNoq8EHVa1WsRJI7Lbv/BxUqfBJrUQSTgo8FH43jvlLLRMst8WMsYoxQZYMsYoxRiKQiSLun+Cj8FnRltVVRcvUX4gksFHgoEHiAlQygdCMg6EZxAmRCZ/D/aNgvKi6xeVCKXl0dl58Em7uJNGWBAhrpFwNWMalrP/XDfAFc2k48qgIKBEYAim8ODT+AK1mM2Dz8TC297wOCDCWQAoQLtsApbFt5+ADsZDPgjC17tfHq9cEmDhC/tTI0o26jBBV+CCqdYIYJ6qqrSjAr4OKjtwUwrWutRgV82m3/rhvgDEOkZrrxBAMIyFcJZLBqv+AHF2Qj8DvXDnADDekZrV4ggMMyFqCBIQu0CqqfgBRE3xxTEA8omH9a1gA5xmiMAmC6vYO3kzIhrq94IUEjQmBILKnmY6wAkQ3sEU1JfAzDLo5r5gghvwOIBBWQuQUn5DzUz+ZShuRLvOP1754KZFWOy/BTAAAABoEGawHoBQwUeCj8FGK4rFbit0SawUceoCyiaSF0JFi/Gpazggq+EFG8wofJ2wsy3shkhk+v3wUVrrUQSRV4I9aiKTCCgSPJLAMA8yOyyZl3ffBR4MK98KcNMst9401LBljFGKMUZYxQYoMRSEUsFH4U8t5yJiCLl6i8yLqVCJLBgIPEAXQlIHQjIOhGcQmRCZ8FFUr8EdVF4PaAY4MPAwQSXd3EUNxH4JPHQACf4b4SC0Rx4hAQVkLmFJnhR/4AdrjGRAO/CMbd3d73dwAc4zRGATB9Xn9uAKEJlYCiytngBSYfwinrB74SU5EbiEA/NqqbizUYQq3AgVHb4Wqqqq4wCvm0GKl/gg4cUBi4jn/pp6cGEAq7jqkuXdtt8N8ASOk2peIgGEZAChJkWEIrZ/ADi7IR+B3qJhzwGnAMYCJAIhAs34Qitn4AOaYicVpCt2sRV/hjwOIAICssAv6bIhr17wN2EIaEwFExTY5HgCyMoji0zwISnI5oewjC1a1wA2XJgkF68LYpWHGn8O1ZmJAO9cE+972hLv4heGcJH8/CcAAACTUGa4CKLz18MazQWQXtwIXz18OotZ+HYvKI4bx0LENtj9fDMX9gRth/2oxvPVjDa+3huJsWQ/Bm56/Hy5sD/nvD6dn/8EXXnIEHlzguRcJQUeCCCStcXwQcumt3d7LbiuhmP7Q1L+Cj4gMXd3d3cQJEOAMHhmQeGZxJ0W/AgQR1rKs+CPWoiS/h/kItVqtYiS5dHZf/Bh+Cfw0ywrLGKxRiKRRwUVfgo/G8FfLImWxXyy3xYyxigxRljLGKMUY2hEl47LJmX+Cj8by2Yg5KFtZF1Ly8XFyoQSXjstbL/Bh4KIctNbsT3/xtqNe2mt2NbR8fEmjMeZ8r+DCMtNbTW01tNeBAjbTVm00zZtNbR8ew1ZmbVn8RF8oaHil0CGibiPw3wBPtonLxAIYtkLAIo3hwafwA7XGMTAO/Ew32DA4CDC2QAoQLsmAZMyWzwAuYii0Y41/2vxARDnNgOJYIAAhEIRrA4IhssOCIbLwYIpYeZS1BhU6cGME9VVVWkOB/BR4KYLIrFGKxRruKxRiXFbIcMRX/i9jrnBCNgUHw3wGIHRM114ggGEZcJaLBCq2eAHF2Qj8DvxEEWtX4mHOAMI6RmTTxBAMIyARCASMXgH3ls/AC7CJ8K85QPesXwQVr2DA4IEFslgFbyMxI66vcIDfCBKzYA/MxTYFvffAFkM4Rxq54BVPpyNMjBTD1Onve7nwYDq6zmf/rXBBC+97u4gbqqo0v/iF4IdQU1ZGcEH00y8ppNNNPuv/7qRgHrIfz98LY5ObvdQ7f79j/1aPgAAAHZQZsAIoBQwUeCivfBBx3zSTitxWWy2KxWZCTXjUur4MBB4gBZCOgeGZB4Zm2JJkSTP43lwuZrNYrLYrFZbLYrFZAEJr0zb4ECoxTgQKlT4LO0W1VVWVUQSUcEH4LOGmWdcUcUZYMsYoMUY2g3Lgo8FFe+N5rHfaJllLIUZYxRijLGWMUYrEUhElHZaX+DCr/CnMQS3tKLl6i6qqlQiSwUeCie30gb5f8OXe4hGjIhk2/8HFTJwKEEm7uD8fe3b8E+97lBKlX+C/e+AzGZojaeIEAg7IBoRRnhNezzgB0rhuZAO/w3wAd7JGZCfV4gEDC2QVNhAJSEwB9Mwps8AHMgz6jEC9p98NqA6nS3/tirxCZECZGmIEP9VUaXDNe+vcEMP1VVVVHGVWZIJA3CuWS5f4MPBTG4o4oxQYoxQYo3FHPgoxRq2R7g5jTyGTa9zbiPxVOnT2vDfAGIdE2XXiAhymQAoSaWGzT+AKC4RBbDz1w5wBIOkbKXiCAYRkLGECzF4Qitn4ATMInwrzkJ95ukaWGYfqqqquRAMoYbsy9ewjOTMTOp6veOMaBWBI9TzaeABjKtnoWVc6dOjmR9hGF73vajQFRuXW7/9a+eNu1h3R/4heCnCR/PwnAAAAF7QZsgegFDBRV+DD8KdwV8t5cFZbFYrFZbFYrMhCawYfgs7uKxWKxWK3FbjaEteoiScHFe+GKqq1qIkk5ku/4KPxvHfImW1vkTLFjLGKMUZYyxijFGIpCKRdS/wUeDD8FfLgaZYUZYxRijFavFyEFLBh+N5b6ltVF1Fy8XFyoQSXjstu/Bh4KKu+Ci73u7iTTgo8GFQK9+uG+AkFpOPECAgrIWARTPBa8fwA7XGGZAO/Ew34HBBBLIAUIFWTAGWtmS+1+ADsZDPhmFr3a/BQEQxzYDqzBgkyKCmQgAIyEmsDgmCyw4ggsvCuWUVL/hio7cFMbVVVVVapVXGAV8alu38FH4c4AKZrBIUVDFnq8QACAGB7IIC5WjwAcyGXURxq0+4L4fkt264b4Ao6TNR4ggMIyKwlpYKqp/AEy4hH4+fiPEw5wCNRGZU8RAYRkOwgSELw2afgBQRE8OOYgHsR4KYJqqqqpMcRHGJL4U3u7u97u+NAVf+CLe4xoKYAAAAcBBm0AigFDBR4MK/PhTmvhplqYrcVuW3FbmQkawUfhbhplkTLFstuKxGQfPLtzbvg4qVOCD8ElaxBJfBhVj4U4yyW+1TVuFgzh4oM4eWMsZYxRiKQiSwUeCj8P8NMtlg3FBuououPREl47LbvwYVf4U6h3La1q4gi5eLi5eXqoxQiSwUQRbRR9lOw4o9ntt/tt7bYSSGNqbVltv8Mbve8QmqbRqX/4KPwv0knd3EI1lBDUvP/xFW+C+93wBXM0Rx4gQBB2QuYRJvBNfs8ANSuGUTAe/w3wAd7JGNmXV4gECCWQW8IBOQmAO02Fp5+AFSGXUYgTsHvhtQB45HKp/4gTIgTOIBMiBMgyKJA97m9at+tcRPX9Iu4KYXrWtgxxkOH/y63gw8TG3t3vd3PjwwG8DgAIAEAlkEF3IXwAdjE4uEONfu1wv/69XDfAIhRGarmIIAwzI8JMlgqqn8ATC4RBdHz1w5wBI6RtS8RAMIyARCBIQvDZp9oAJmET4UkRpPsRV/hWtd7ggEJqRQ3VmSovG3d3d3cvtxsIM7244DuFmWtl/ggr3wYb3dz4/Ae9q2DGXKaGpf4heCnXVvx5/PwnAAAABgEGbYCKAUMFHgo/G9zXy4Ky2KxW5bcVmQhNebQrl5wYcIK2FbEJaLoWZb3+CjwYfjejHGjcSMQVlVmVURJRMaHZf/BRV/jeO+RMtrfImWLGWMUYoyxlgxRigxtCJI5kdl85kdlv4KPBR+CjWouqqcBElgo/G8da+0Wy8XVVkXF4iCS9Idl48HFTIq9RJq+GLvd3dxJrPjsvngorlwYTYpxf/m4+EAwBeG9wBMYzSdPEAhi2RhCKM8ODT+AHa4bmwHf4b4AO9kjGjPq8QIAICsgqbCAXITAFdsxYPPwAlQZdxiBO0++EFPwYQoKBu8NNG224KY2qqtai6mILMqTMYBTiejUv8FHiYfu7u794HAAQAIBbIILuQWPgA7GQxaKYa/drhGbBxMN+ByAMMyAFCWiwhVs/gBrZwSFX7X4Qq/CMOeByAYRkKYQLMvBCq2cAHMjIFwrSGbterfC+97vGgKuXW/8GF79poaApy6Xc2m3/gnxeLxeTBbn8QvBThI/n4TgAAAYBBm4BqAwwQAIDwIBIoAAgl+EzvCh3hQIKA4AB8Bx78sIBIhAADYOhITIkJnByABmQcgAZn9xQABBLigACCX3BB4MPwp0nzWgbu7lsVisV0SawQfqIpFWCDwIFe+CTe4iScGH4U401W+1LJb4sZYxRijLGWxRisRSEUsFHgw/BZ2g7lhdRdVLxcXKhBJYMPwV+bFkXF1VV4iSwcVrgo/BRe73uJacCBUycFEE/aai6imAiAjiPzX3xEN8ATZuTp4hAQVkLmEU3hR/4AdrjGbAd/hvwOIAgVkAKEI02AkWyQdfgA7MjDwyiV7tfghqOH/4Yr3BjBPWtXxw3Bh+DDe+ADrTCQpyGLq8QAIAwJZBBd2I+AFY31MMakHuF/8RqJhvgCR0m1LxBAxmRQCWlhf/wBRcQi8PP8mtfDnAFuk2g8RAxmRwCETPwrl8AKImsOKVwPYjwUw9vd73e44Du2Xf8Kb3d3d3u740FXBBUZThmCfF4vF5MGMT/xC8EOEj+fhOAAAAGxQZugegE93d9wUeDCvMvCnG2hhHcd8Wy2KxW9u5kJawYfgo1qqqogknBh+o0p8P82NKqq4o3FGIpFH2rT4KPwpx3yllrfKmpYyxijFGWMsGKMUGNoRSwUV7ggnqXS7/4f7Q15S9RcXVVKhEl47LWy/wUfjebEeNeXMlVVLy8XFyoRJeOy6/gQKmTgoq3w9x33y4+8QjRkNS3b/wUeCiCfjXkuWks4pgIgI+r/V/hvgCfNonLxAgIKyFgEUbwkHw8AO1xjJgO/w3wAzKRjRl1eIBBD2QG7CASkJgSCYpPPwArDLqIQekHvwUxutVVVqqqtQSB/GpZ/fwUeBAqO3EwX3v4HgMIyiEusEIlbI8AYhOExX+1+Igk3d34mCC7u73IAALvgcAEAMD2QRG5DDwAdjIZ8Mwle7XDenxFe4ivfDdYBGpNlTxBAYRkAKEmlhs0/gCguIR1Dz1w5wBR0majxEBhGRUECQj8K5fACiIngpJiAe8TWtV+CmFL33vFc+bTQ0FPh+97z53ccB3CzLJmX/k3v43WqihqKHWqihkwesB/EvnMhZl1l38QvBThI/n4TgAAAAXVBm8B6AUMFHgo/DFxW4rFYrFYrMhCa8alqpf4MOEFCVVIKbCKh2WTMu7/BR4ECvfBBzWGhlorissZYxRijESQbqXTmf8GH43jLJ14aZZuFjLGKMUZYyxijFGIpCJLx2Wtl/go8GH4LOHctUqi6yLi4uVCJLBhV/goi4uLi4uouoxQilgo8FE9SmjbpF38FF3d3d3Emrgo8FEL9GNeUs4pgIgIJDI1L//XDfAE2bSdPECAQdkLmFIzwWun8AO1xjNgO/BTBNFbitxW7uIlGvw9WutarHDcvT/1y4YqO3Ew3wBI6Tal4ggGMyFKCTRYQitn8ANhdkI6g9+Ir/iYfu7u7u/A4AIAYHsggu7EfAB2ZDPhmFr3a4nr4b4AkdJmpeIIBjMgBQlpYNV/wBRcQjqHn4ir/DnAGJ5M0q8RAYRkVBAkYv8AKIRPDjmIB5QUw9d3d3d3d40BVwbctbL/wpd3d3d72ne0NAU/8E+KcU4psGOMixbBTAAABm0Gb4HoBQwUeDD8bx3y32iZZ1luxW5bsVvkSNF0u/4MK99RBJOBAqMU4KPwpy4O+2kE1ijLGKMUZYyxijFGIpCKWDCCPWr/G8d8iZbdYaZYsZYMUYoMsGWMUGKMRSEUi6Oy/+DDwUfjeNeeR414vL1FxeVUqEEl7Y7L+Cj8LcO5Z5GZVQe0B2Q1LdupdSTXBRBJ3cqcFFWPh/y5d77iE0m0hn/BhVuDCF/DuWUs4pi0AR+ba/xEvD0LP8N8AaONmLWogQEFZA+AijPBl/gWADEknRhiUNY4MYXqqqqqowK+QyFct6sEB/G61WsXXXSGAUdbtKa/64Wve8AYh0m114iAwjIAUJaWEIrZ/AFFxBH4ef5L34gEIY4HQR2RUCdllQuyKk2RkZYh0u4NuW3cT4jxMMdQPAYRlWOKUEtFhC2z+AMQuEhV+1+Iq58OcBGUzUeIgMIyFMIFmfNoMVL4ATYieHCnIT7z1/9RtwUwU73e93eOA743e7u7u+7tRoKuOyznfxP4e06cU4pxTJg9YD3Ev9Wwsy/xC4TPwpAAAAZVBmgAigFDBBV+DCpVnwxFYrFYre8AyJa8alu3fBR+CztNKLqqqqiJL4MKxcFE+8ut/+N5rBXy2V/kTLCB5YMQPLBlgzgeKDOB4ikIkh2XF/wYfjeGmWW+0TLLfFgyxigxRljLGKMUY2hEl5db8EHgwq/xvYMlMa9i5eLi5eLi4uVCJL0i7TwYcOKHvtJLS/4SSGIpRqWssI5lKLBRJ0h32CirfBZx31N3d93iE1nBR4KIJ/GvKWcUwERTxHiK5IsMwtd3d3gB3eGQhw21AugBBw82Ny2AEPFM2SHahBwjDuta1qwJIYBXzabf8bWuteTKpRgFfGpbt2y769XDfAGIdEZrrxBAMMyAFCWlghVbPAEycIh1Hz1EBEMcDoRWQ0NeTKk2Q94ZZy6Oy8Q62+G+ADlzaJmtXiCAYZkK4QtLDYafwA4uxEOoHeggoIdVAcIsaaqblGXp+bn1rBTG3d3vd3aDLCTu/H4NAU47LJmX/jb33u+p7u44A7t0xr/JvfwvinFOKbBhayEuMeXQsy//ELCZ+FIAAAANnbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAABYkAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAApJ0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAABYkAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAUAAAAC0AAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAWJAAAAAAABAAAAAAIKbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAwAAAARABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABtW1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAXVzdGJsAAAAuXN0c2QAAAAAAAAAAQAAAKlhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAUAAtABIAAAASAAAAAAAAAABFUxhdmM2MS4xOS4xMDEgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAAL2F2Y0MBQsAL/+EAF2dCwAvaBQZ+fARAAAADAEAAAAYDxQqoAQAFaM4CHIAAAAAQcGFzcAAAAAEAAAABAAAAFGJ0cnQAAAAAAADqPgAAAAAAAAAYc3R0cwAAAAAAAAABAAAAEQAABAAAAAAUc3RzcwAAAAAAAAABAAAAAQAAABxzdHNjAAAAAAAAAAEAAAABAAAAEQAAAAEAAABYc3RzegAAAAAAAAAAAAAAEQAADbkAAAEBAAABewAAAZIAAAN4AAABuQAAAaQAAAJRAAAB3QAAAX8AAAHEAAABhAAAAYQAAAG1AAABeQAAAZ8AAAGZAAAAFHN0Y28AAAAAAAAAAQAAADAAAABhdWR0YQAAAFltZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAACxpbHN0AAAAJKl0b28AAAAcZGF0YQAAAAEAAAAATGF2ZjYxLjcuMTAw";
+const DEMO_STOOL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDAwIj4KPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVmZTkiLz4KPGVsbGlwc2UgY3g9IjMyMCIgY3k9IjIyMCIgcng9IjE1MCIgcnk9IjgwIiBmaWxsPSIjNzY1NDNiIi8+CjxlbGxpcHNlIGN4PSIyNTUiIGN5PSIxOTAiIHJ4PSI5MCIgcnk9IjU4IiBmaWxsPSIjODY2MDQ3Ii8+Cjx0ZXh0IHg9IjMyMCIgeT0iMzY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiM1NTUiPuuwsOuzgCDsg4Htg5wg642w66qoIOyCrOynhDwvdGV4dD4KPC9zdmc+";
+const IRU_PHOTO="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIj4KICAgIDxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiBmaWxsPSIjZWVmM2ZmIi8+CiAgICA8Y2lyY2xlIGN4PSIzMjAiIGN5PSIyMzAiIHI9IjE1MCIgZmlsbD0iI2FhYjFiYyIvPgogICAgPGVsbGlwc2UgY3g9IjIyMCIgY3k9IjE0MCIgcng9IjcwIiByeT0iMTA1IiBmaWxsPSIjNmY3NjgyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMjIwIDE0MCkiLz4KICAgIDxlbGxpcHNlIGN4PSI0MjAiIGN5PSIxNDAiIHJ4PSI3MCIgcnk9IjEwNSIgZmlsbD0iIzZmNzY4MiIgdHJhbnNmb3JtPSJyb3RhdGUoMjAgNDIwIDE0MCkiLz4KICAgIDxlbGxpcHNlIGN4PSIzMjAiIGN5PSIyNTAiIHJ4PSIxMTAiIHJ5PSI5NSIgZmlsbD0iI2Q5ZGNlMiIvPgogICAgPGNpcmNsZSBjeD0iMjc1IiBjeT0iMjI1IiByPSIxMyIgZmlsbD0iIzIwMjUyZSIvPgogICAgPGNpcmNsZSBjeD0iMzY1IiBjeT0iMjI1IiByPSIxMyIgZmlsbD0iIzIwMjUyZSIvPgogICAgPGVsbGlwc2UgY3g9IjMyMCIgY3k9IjI2NSIgcng9IjI2IiByeT0iMjAiIGZpbGw9IiMzNDNiNDYiLz4KICAgIDxwYXRoIGQ9Ik0yODUgMzA3IFEzMjAgMzMyIDM1NSAzMDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ1NGI1NSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDx0ZXh0IHg9IjMyMCIgeT0iNDQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzRmNTY2NCI+SVJVIERFTU88L3RleHQ+CiAgICA8L3N2Zz4=";
+const BOMI_PHOTO="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIj4KICAgIDxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iNDgwIiBmaWxsPSIjZmZmM2U5Ii8+CiAgICA8Y2lyY2xlIGN4PSIzMjAiIGN5PSIyMzAiIHI9IjE1MCIgZmlsbD0iI2M3YjA5YSIvPgogICAgPGVsbGlwc2UgY3g9IjIyMCIgY3k9IjE0MCIgcng9IjcwIiByeT0iMTA1IiBmaWxsPSIjNmY3NjgyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMjIwIDE0MCkiLz4KICAgIDxlbGxpcHNlIGN4PSI0MjAiIGN5PSIxNDAiIHJ4PSI3MCIgcnk9IjEwNSIgZmlsbD0iIzZmNzY4MiIgdHJhbnNmb3JtPSJyb3RhdGUoMjAgNDIwIDE0MCkiLz4KICAgIDxlbGxpcHNlIGN4PSIzMjAiIGN5PSIyNTAiIHJ4PSIxMTAiIHJ5PSI5NSIgZmlsbD0iI2Q5ZGNlMiIvPgogICAgPGNpcmNsZSBjeD0iMjc1IiBjeT0iMjI1IiByPSIxMyIgZmlsbD0iIzIwMjUyZSIvPgogICAgPGNpcmNsZSBjeD0iMzY1IiBjeT0iMjI1IiByPSIxMyIgZmlsbD0iIzIwMjUyZSIvPgogICAgPGVsbGlwc2UgY3g9IjMyMCIgY3k9IjI2NSIgcng9IjI2IiByeT0iMjAiIGZpbGw9IiMzNDNiNDYiLz4KICAgIDxwYXRoIGQ9Ik0yODUgMzA3IFEzMjAgMzMyIDM1NSAzMDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ1NGI1NSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDx0ZXh0IHg9IjMyMCIgeT0iNDQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzRmNTY2NCI+Qk9NSSBERU1PPC90ZXh0PgogICAgPC9zdmc+";
+const MILESTONES=[100,200,300,400,500,600,700,800,900,1000,1500,2000,3000,5000];
+let pendingMedia=[], pendingPetPhoto='', pendingPetOriginalPhoto='', pendingPetNewPhotoID=null;
+let pendingMedicalReceipts=[], medicalOriginalReceiptIDs=new Set(), newMedicalReceiptIDs=new Set();
+
+function iso(d){
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,'0');
+  const day=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function today(){return iso(new Date())}
+function offset(n){const d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+function uid(){return crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random()}
+function defaultPet(name,birth,breed,sex,photo){
+ const bronch=uid(), heart=uid(); const rec=[];
+ const weights=[3.02,3.05,3.08,3.12,3.15,3.18,3.20,3.22,3.24,3.25,3.27,3.29,3.30,3.31];
+ const foods=[64,61,68,70,58,66,72,69,74,67,71,63,69,68]; const stools=[2,2,3,2,2,3,2,2,3,2,2,2,3,2]; const cough=[2,3,2,4,3,2,3,2,2,3,4,3,2,3];
+ for(let i=0;i<14;i++){const d=offset(i-13);rec.push({id:uid(),type:'weight',date:d,value:weights[i],note:''});rec.push({id:uid(),type:'meal',date:d,slot:'아침/저녁',items:[{name:'건식사료 A',amount:50},{name:'건식사료 B',amount:20},{name:'습식사료',amount:10}],remain:80-foods[i],consumed:foods[i],note:''});rec.push({id:uid(),type:'stool',date:d,count:stools[i],state:i===4?'무름':'정상',note:'',attachments:[]});rec.push({id:uid(),type:'symptom',date:d,name:'기침',count:cough[i],note:'',attachments:[]})}
+ rec.push({id:uid(),type:'stool',date:offset(-2),count:1,state:'무름',note:'병원에서 보여주기 위한 데모 첨부 사진',attachments:[{id:uid(),name:'배변_데모.jpg',type:'image/svg+xml',data:DEMO_STOOL}]});
+ rec.push({id:uid(),type:'symptom',date:offset(-1),name:'기침',count:2,note:'기침 동영상 데모',attachments:[{id:uid(),name:'기침_데모.mp4',type:'video/mp4',data:DEMO_VIDEO}]});
+ const checks={};for(let i=-13;i<=0;i++){const d=offset(i);checks[d]={};if(![-7,-3].includes(i))checks[d][bronch]=true;if(new Date(d+'T00:00:00').getDate()===1)checks[d][heart]=true}
+ return {id:uid(),profile:{name,birth,breed,sex,neutered:'미실시',photo,widgetPhoto:photo,hospital:'샘플 동물병원',phone:'02-1234-5678',note:'데모 프로필'},records:rec,routines:[{id:bronch,type:'영양제',name:'기관지 영양제',dose:'1회분',schedule:'daily',day:1,start:offset(-30),active:true,note:'데모'},{id:heart,type:'예방약',name:'심장사상충 예방약',dose:'1회분',schedule:'monthly',day:1,start:offset(-90),active:true,note:'매월 1일'}],checks,medical:[{id:uid(),date:offset(-8),hospital:'샘플 동물병원',reason:'건강상태 확인',dx:'추적 관찰',note:'데모 기록'}]};
+}
+function defaultData(){const iru=defaultPet('이루','2026-01-15','미니어처 슈나우저','수컷',IRU_PHOTO);const bomi=defaultPet('보미','2024-08-12','말티즈','암컷',BOMI_PHOTO);bomi.records=bomi.records.slice(0,28);return {pets:[iru,bomi],currentPetId:iru.id}}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);(d.pets||[]).forEach(p=>{if(!p.profile.widgetPhoto)p.profile.widgetPhoto=p.profile.photo||''});return d}}catch(e){console.error(e)}const d=defaultData();saveRaw(d);return d}
+function saveRaw(v){try{localStorage.setItem(KEY,JSON.stringify(v));return true}catch(e){alert('브라우저 저장공간이 부족합니다. 큰 동영상 첨부를 줄여 주세요.');return false}}
+let data=null; function save(){if(saveRaw(data))renderAll()} function pet(){return data.pets.find(p=>p.id===data.currentPetId)||data.pets[0]}
+function fmt(d){const x=new Date(d+'T00:00:00');return `${x.getMonth()+1}/${x.getDate()}`} function full(d){return d?.replaceAll('-','.')} function daysAlive(b){return Math.max(0,Math.floor((new Date(today()+'T00:00:00')-new Date(b+'T00:00:00'))/86400000))}
+function ageText(b){const bd=new Date(b+'T00:00:00'),n=new Date(today()+'T00:00:00');let m=(n.getFullYear()-bd.getFullYear())*12+n.getMonth()-bd.getMonth();if(n.getDate()<bd.getDate())m--;return m<12?`${Math.max(m,0)}개월`:`${Math.floor(m/12)}세 ${m%12}개월`}
+function milestoneDate(b,days){const d=new Date(b+'T00:00:00');d.setDate(d.getDate()+days-1);return iso(d)} function ddayLabel(date){const diff=Math.round((new Date(date+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000);return diff===0?'D-DAY':diff>0?`D-${diff}`:`D+${Math.abs(diff)}`}
+function nextMilestone(p){const dayNo=daysAlive(p.profile.birth)+1;for(const m of MILESTONES)if(m>=dayNo)return {days:m,date:milestoneDate(p.profile.birth,m)};const next=Math.ceil(dayNo/1000)*1000;return {days:next,date:milestoneDate(p.profile.birth,next)}}
+function switchPet(id){data.currentPetId=id;save()} function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(v).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='analysis')setTimeout(drawCharts,20)}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.view));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderRecords(b.dataset.filter)});
+
+function renderSwitch(){petSwitch.innerHTML=data.pets.map(x=>`<button class="${x.id===data.currentPetId?'active':''}" onclick="switchPet('${x.id}')">${x.profile.name}<small style="display:block;color:var(--muted)">${x.profile.breed}</small></button>`).join('');topPetSelect.innerHTML=data.pets.map(x=>`<option value="${x.id}" ${x.id===data.currentPetId?'selected':''}>${x.profile.name} · ${x.profile.breed}</option>`).join('')}
+function latest(type){return [...pet().records].filter(r=>r.type===type).sort((a,b)=>b.date.localeCompare(a.date))[0]} function daily(type,date,fn){return pet().records.filter(r=>r.type===type&&r.date===date).reduce((s,r)=>s+fn(r),0)}
+function due(r,date){if(!r.active||date<r.start)return false;return r.schedule==='daily'||(r.schedule==='monthly'&&new Date(date+'T00:00:00').getDate()===Number(r.day||1))} function isChecked(date,id){return !!pet().checks?.[date]?.[id]}
+function toggleCheck(date,id,on){if(!pet().checks[date])pet().checks[date]={};pet().checks[date][id]=on;save()}
+function checklistHtml(date){const d=pet().routines.filter(r=>due(r,date));if(!d.length)return '<div class="empty">오늘 예정 없음</div>';return d.map(r=>`<label class="row" style="cursor:pointer"><div style="display:flex;gap:9px;align-items:center"><input style="width:18px;height:18px" type="checkbox" ${isChecked(date,r.id)?'checked':''} onchange="toggleCheck('${date}','${r.id}',this.checked)"><div><strong>${r.name}</strong><small>${r.type} · ${r.dose||''} · ${r.schedule==='daily'?'매일':`매월 ${r.day}일`}</small></div></div><span>${isChecked(date,r.id)?'완료':'미완료'}</span></label>`).join('')}
+function renderHome(){const p=pet(),q=p.profile;heroPhoto.src=profileMediaSrc(q.photo)||IRU_PHOTO;heroName.textContent=q.name;heroChips.innerHTML=`<span class="chip">생년월일 ${full(q.birth)}</span><span class="chip">${ageText(q.birth)}</span><span class="chip">${q.breed}</span><span class="chip">${q.sex}</span>`;mAgeDays.textContent=daysAlive(q.birth)+'일';mAgeText.textContent=(daysAlive(q.birth)+1)+'일째 · '+ageText(q.birth);const w=latest('weight');mWeight.textContent=w?Number(w.value).toFixed(2)+' kg':'-';mWeightSub.textContent=w?fmt(w.date)+' 측정':'';const f=daily('meal',today(),r=>Number(r.consumed||0)),sup=daily('meal',today(),r=>(r.items||[]).reduce((s,i)=>s+Number(i.amount||0),0));mFood.textContent=f+' g';mFoodSub.textContent=sup?`총 급여 ${sup} g`:'';const st=daily('stool',today(),r=>Number(r.count||0));mStool.textContent=st+'회';mStoolSub.textContent='배변 상태 기록 포함';homeChecklist.innerHTML=checklistHtml(today());const nm=nextMilestone(p);homeDday.innerHTML=`<div class="row"><div><strong>${nm.days}일째 기념일</strong><small>${full(nm.date)}</small></div><div class="dday">${ddayLabel(nm.date)}</div></div>`;const widgetBg=profileMediaSrc(q.widgetPhoto||q.photo)||'';widgetMount.innerHTML=`<div class="widgetPreview" style="${widgetBg?`background-image:url('${widgetBg}')`:''}"><div class="top"><span>${q.name} 성장 기록</span><span>${daysAlive(q.birth)}일</span></div><div class="main"><div><div class="title">${nm.days}일째 기념일</div><div style="color:#e7eaf0;margin-top:5px">${full(nm.date)}</div></div><div class="num">${ddayLabel(nm.date)}</div></div></div>`;emergencyHome.innerHTML=q.phone?`<div class="row"><div><strong>${q.hospital||'응급 동물병원'}</strong><small>${q.phone}</small></div><a class="btn" href="tel:${q.phone.replace(/[^0-9+]/g,'')}">전화</a></div>`:'<div class="empty">프로필에서 병원을 등록하세요.</div>'}
+function renderRecords(filter='all'){let list=[...pet().records].sort((a,b)=>b.date.localeCompare(a.date));if(filter!=='all')list=list.filter(r=>r.type===filter);recordList.innerHTML=list.map(r=>{let title='',d='';if(r.type==='meal'){const total=(r.items||[]).reduce((s,i)=>s+Number(i.amount||0),0);title=`식사 · ${r.slot||''}`;d=`급여 ${total} g / 남음 ${r.remain||0} g / 섭취 ${r.consumed||0} g`}if(r.type==='weight'){title='체중';d=Number(r.value).toFixed(2)+' kg'}if(r.type==='stool'){title='배변';d=`${r.count}회 · ${r.state}`}if(r.type==='symptom'){title=`증상 · ${r.name}`;d=`${r.count}회`}const media=(r.attachments||[]).length?`<div class="mediaGrid">${r.attachments.map((m,i)=>`<div class="mediaItem">${m.type.startsWith('video/')?`<video src="${mediaSrc(m)}" controls playsinline preload="metadata"></video>`:`<img src="${mediaSrc(m)}" alt="첨부사진">`}<small>${m.name}</small></div>`).join('')}</div>`:'';return `<div class="record"><div><strong>${title}</strong><small>${fmt(r.date)} · ${d}${r.note?' · '+r.note:''}</small>${media}</div><div class="actions"><button class="btn secondary" onclick="openRecord('${r.id}')">수정</button><button class="btn danger" onclick="deleteRecord('${r.id}')">삭제</button></div></div>`}).join('')||'<div class="empty">기록 없음</div>'}
+function syncRecordForm(){const t=rType.value;mealForm.style.display=t==='meal'?'block':'none';weightForm.style.display=t==='weight'?'block':'none';stoolForm.style.display=t==='stool'?'block':'none';symptomForm.style.display=t==='symptom'?'block':'none';mediaForm.style.display=(t==='stool'||t==='symptom')?'block':'none'}
+function openRecord(id=''){
+  const r=id?pet().records.find(x=>x.id===id):null;
+  recordEditId.value=r?.id||'';
+  recordTitle.textContent=r?'기록 수정':'기록 추가';
+  rType.disabled=!!r;
+  rType.value=r?.type||'meal';
+  rDate.value=r?.date||today();
+  rNote.value=r?.note||'';
+  pendingMedia=[...(r?.attachments||[])];
+  editingOriginalMediaIDs=new Set(pendingMedia.map(x=>x.id));
+  newMediaIDsDuringEdit=new Set();
+  mediaInput.value='';
+  mealItems.innerHTML='';
+  if(r?.type==='meal'){
+    (r.items||[]).forEach(i=>addMealItem(i.name,i.amount));
+    mealRemain.value=r.remain||0;
+    mealSlot.value=r.slot||'아침';
+  }else{
+    addMealItem('건식사료 A',40);
+    addMealItem('건식사료 B',20);
+    mealRemain.value=0;
+  }
+  weightValue.value=r?.value??'';
+  stoolCount.value=r?.count??1;
+  stoolState.value=r?.state||'정상';
+  symptomName.value=r?.name||'기침';
+  symptomCount.value=r?.count??1;
+  syncRecordForm();
+  renderEditMedia();
+  mealSummary();
+  recordModal.classList.add('show');
+}
+async function cancelRecordEdit(){
+  for(const id of newMediaIDsDuringEdit){
+    await idbDeleteMedia(id).catch(console.error);
+  }
+  newMediaIDsDuringEdit=new Set();
+  editingOriginalMediaIDs=new Set();
+  closeModal('recordModal');
+}
+function addMealItem(name='',amount=''){const e=document.createElement('div');e.className='mealItem';e.innerHTML=`<input placeholder="사료명" value="${name}"><input type="number" min="0" value="${amount}" oninput="mealSummary()"><button class="btn danger" onclick="this.parentElement.remove();mealSummary()">×</button>`;mealItems.appendChild(e);mealSummary()} function mealValues(){return [...mealItems.children].map(x=>({name:x.children[0].value||'사료',amount:Number(x.children[1].value||0)})).filter(x=>x.amount>0)} function mealSummary(){const t=mealValues().reduce((s,x)=>s+x.amount,0),rem=Number(mealRemain.value||0);mealTotal.textContent=t+' g';mealConsumed.textContent=Math.max(0,t-rem)+' g'}
+async function fileToData(file){
+  let blob=file;
+  let type=file.type||'application/octet-stream';
+  let name=file.name||'첨부파일';
+
+  if(type.startsWith('image/')){
+    blob=await compressImageToBlob(file);
+    type='image/jpeg';
+    name=name.replace(/\.[^.]+$/,'.jpg');
+  }else if(type.startsWith('video/')){
+    const maxVideo=150*1024*1024;
+    if(file.size>maxVideo) throw new Error('동영상 한 파일은 150MB 이하로 선택해 주세요.');
+  }
+
+  const item={id:uid(),name,type,blob,createdAt:new Date().toISOString()};
+  await idbPutMedia(item);
+  mediaURLCache[item.id]=URL.createObjectURL(blob);
+  return {id:item.id,name:item.name,type:item.type};
+}
+async function selectMedia(){
+  try{
+    for(const f of mediaInput.files){
+      const m=await fileToData(f);
+      pendingMedia.push(m);
+      newMediaIDsDuringEdit.add(m.id);
+    }
+    renderEditMedia();
+    mediaInput.value='';
+    updateStorageInfo();
+  }catch(e){
+    alert(e.message||'첨부파일 저장에 실패했습니다.');
+  }
+}
+function renderEditMedia(){
+  editMediaGrid.innerHTML=pendingMedia.map((m,i)=>`<div class="mediaItem">${m.type.startsWith('video/')?`<video src="${mediaSrc(m)}" controls playsinline preload="metadata"></video>`:`<img src="${mediaSrc(m)}" alt="">`}<small>${m.name}</small><button class="btn danger" style="width:100%;margin-top:6px" onclick="removePendingMedia(${i})">제거</button></div>`).join('');
+}
+async function removePendingMedia(i){
+  const m=pendingMedia[i];
+  pendingMedia.splice(i,1);
+  if(m && newMediaIDsDuringEdit.has(m.id)){
+    newMediaIDsDuringEdit.delete(m.id);
+    await idbDeleteMedia(m.id).catch(console.error);
+  }
+  renderEditMedia();
+}
+async function saveRecord(){
+  const id=recordEditId.value||uid(),type=rType.value,date=rDate.value||today(),note=rNote.value;
+  let o={id,type,date,note};
+  if(type==='meal'){
+    const items=mealValues();
+    if(!items.length)return alert('사료를 입력하세요.');
+    const total=items.reduce((s,x)=>s+x.amount,0),remain=Number(mealRemain.value||0);
+    o={...o,slot:mealSlot.value,items,remain,consumed:Math.max(0,total-remain)};
+  }
+  if(type==='weight'){
+    if(!weightValue.value)return alert('체중을 입력하세요.');
+    o={...o,value:Number(weightValue.value)};
+  }
+  if(type==='stool')o={...o,count:Number(stoolCount.value||0),state:stoolState.value,attachments:pendingMedia};
+  if(type==='symptom')o={...o,name:symptomName.value,count:Number(symptomCount.value||0),attachments:pendingMedia};
+
+  const retained=new Set((o.attachments||[]).map(x=>x.id));
+  for(const oldID of editingOriginalMediaIDs){
+    if(!retained.has(oldID)) await idbDeleteMedia(oldID).catch(console.error);
+  }
+
+  const idx=pet().records.findIndex(x=>x.id===id);
+  if(idx>=0)pet().records[idx]=o;else pet().records.push(o);
+  newMediaIDsDuringEdit=new Set();
+  editingOriginalMediaIDs=new Set();
+  rType.disabled=false;
+  closeModal('recordModal');
+  save();
+  updateStorageInfo();
+}
+async function deleteRecord(id){
+  if(!confirm('기록을 삭제할까요?'))return;
+  const rec=pet().records.find(x=>x.id===id);
+  for(const m of (rec?.attachments||[])){
+    await idbDeleteMedia(m.id).catch(console.error);
+  }
+  pet().records=pet().records.filter(x=>x.id!==id);
+  save();
+  updateStorageInfo();
+}
+function openRoutine(id=''){const r=id?pet().routines.find(x=>x.id===id):null;routineId.value=r?.id||'';routineTitle.textContent=r?'약·영양제 수정':'약·영양제 추가';routineType.value=r?.type||'영양제';routineName.value=r?.name||'';routineDose.value=r?.dose||'';routineSchedule.value=r?.schedule||'daily';routineDay.value=r?.day||1;routineStart.value=r?.start||today();routineActive.value=String(r?.active??true);routineNote.value=r?.note||'';routineDayField.style.display=routineSchedule.value==='monthly'?'grid':'none';routineModal.classList.add('show')} function saveRoutine(){if(!routineName.value.trim())return alert('이름을 입력하세요.');const o={id:routineId.value||uid(),type:routineType.value,name:routineName.value.trim(),dose:routineDose.value,schedule:routineSchedule.value,day:Number(routineDay.value||1),start:routineStart.value||today(),active:routineActive.value==='true',note:routineNote.value};const i=pet().routines.findIndex(x=>x.id===o.id);if(i>=0)pet().routines[i]=o;else pet().routines.push(o);closeModal('routineModal');save()} function deleteRoutine(id){const r=pet().routines.find(x=>x.id===id);if(!r)return;if(!confirm(`'${r.name}' 항목을 삭제할까요?\n기존 체크 기록은 남지만 앞으로 체크리스트에는 표시되지 않습니다.`))return;pet().routines=pet().routines.filter(x=>x.id!==id);save()}
+function renderMedical(){
+  routineList.innerHTML=pet().routines.map(r=>`<div class="record"><div><strong>${r.name}</strong><small>${r.type} · ${r.dose} · ${r.schedule==='daily'?'매일':`매월 ${r.day}일`} · ${r.active?'사용 중':'중단'}</small></div><div class="actions"><button class="btn secondary" onclick="openRoutine('${r.id}')">수정</button><button class="btn danger" onclick="deleteRoutine('${r.id}')">삭제</button></div></div>`).join('')||'<div class="empty">없음</div>';
+
+  medicalChecklist.innerHTML=checklistHtml(today());
+  const dueNow=pet().routines.filter(r=>due(r,today()));
+  checkStatus.textContent=`${dueNow.filter(r=>isChecked(today(),r.id)).length}/${dueNow.length} 완료`;
+
+  const miss=[];
+  for(let i=-13;i<0;i++){
+    const d=offset(i);
+    pet().routines.filter(r=>due(r,d)).forEach(r=>{
+      if(!isChecked(d,r.id))miss.push({d,r});
+    });
+  }
+  missedList.innerHTML=miss.slice(-10).reverse().map(x=>`<div class="row"><div><strong>${x.r.name}</strong><small>${full(x.d)}</small></div><span style="color:var(--danger)">누락</span></div>`).join('')||'<div class="empty">누락 없음</div>';
+
+  const hw=pet().routines.find(r=>r.active&&r.schedule==='monthly'&&r.name.includes('심장사상충'));
+  if(hw){
+    const n=new Date(),cand=new Date(n.getFullYear(),n.getMonth(),hw.day);
+    if(cand<new Date(n.getFullYear(),n.getMonth(),n.getDate()))cand.setMonth(cand.getMonth()+1);
+    heartwormBox.innerHTML=`<div class="row"><div><strong>${hw.name}</strong><small>다음 예정일 ${full(iso(cand))}</small></div><span class="dday">${ddayLabel(iso(cand))}</span></div><div class="note">PWA에서는 네이티브 iOS 로컬 알림과 동일한 방식의 자동 알림은 지원하지 않습니다.</div>`;
+  }else{
+    heartwormBox.innerHTML='<div class="empty">미등록</div>';
+  }
+
+  medicalList.innerHTML=[...pet().medical]
+    .sort((a,b)=>b.date.localeCompare(a.date))
+    .map(m=>{
+      const receipts=(m.receipts||[]);
+      const receiptHtml=receipts.length
+        ? `<div class="mediaGrid">${receipts.map(r=>`<div class="mediaItem" onclick="showReceipt('${r.id}')" style="cursor:pointer"><img src="${mediaSrc(r)}" alt="영수증"><small>${r.name||'영수증'}</small></div>`).join('')}</div>`
+        : '';
+      return `<div class="record">
+        <div>
+          <strong>${m.reason||'진료'}</strong>
+          <small>${full(m.date)} · ${m.hospital||'병원 미입력'}${m.dx?' · '+m.dx:''}${m.note?' · '+m.note:''}</small>
+          ${receiptHtml}
+        </div>
+        <div class="actions">
+          <button class="btn secondary" onclick="openMedical('${m.id}')">수정</button>
+          <button class="btn danger" onclick="deleteMedical('${m.id}')">삭제</button>
+        </div>
+      </div>`;
+    }).join('')||'<div class="empty">진료 기록 없음</div>';
+}
+
+function openMedical(id=''){
+  const m=id?pet().medical.find(x=>x.id===id):null;
+  medId.value=m?.id||'';
+  medicalTitle.textContent=m?'진료 기록 수정':'진료 기록 추가';
+  medDate.value=m?.date||today();
+  medHospital.value=m?.hospital||pet().profile.hospital||'';
+  medReason.value=m?.reason||'';
+  medDx.value=m?.dx||'';
+  medNote.value=m?.note||'';
+  pendingMedicalReceipts=[...(m?.receipts||[])];
+  medicalOriginalReceiptIDs=new Set(pendingMedicalReceipts.map(x=>x.id));
+  newMedicalReceiptIDs=new Set();
+  medReceiptInput.value='';
+  renderMedicalReceipts();
+  medicalModal.classList.add('show');
+}
+
+async function selectMedicalReceipts(){
+  try{
+    for(const f of medReceiptInput.files){
+      if(!(f.type||'').startsWith('image/')){
+        alert('영수증은 사진 파일만 첨부할 수 있습니다.');
+        continue;
+      }
+      const ref=await fileToData(f);
+      pendingMedicalReceipts.push(ref);
+      newMedicalReceiptIDs.add(ref.id);
+    }
+    medReceiptInput.value='';
+    renderMedicalReceipts();
+    await updateStorageInfo();
+  }catch(e){
+    console.error(e);
+    alert(e.message||'영수증 사진 저장에 실패했습니다.');
+  }
+}
+
+function renderMedicalReceipts(){
+  medReceiptGrid.innerHTML=pendingMedicalReceipts.map((r,i)=>`<div class="mediaItem">
+    <img src="${mediaSrc(r)}" alt="영수증">
+    <small>${r.name||'영수증'}</small>
+    <button class="btn danger" style="width:100%;margin-top:6px" onclick="removeMedicalReceipt(${i})">제거</button>
+  </div>`).join('');
+}
+
+async function removeMedicalReceipt(i){
+  const r=pendingMedicalReceipts[i];
+  pendingMedicalReceipts.splice(i,1);
+
+  if(r && newMedicalReceiptIDs.has(r.id)){
+    newMedicalReceiptIDs.delete(r.id);
+    await idbDeleteMedia(r.id).catch(console.error);
+  }
+
+  renderMedicalReceipts();
+  await updateStorageInfo();
+}
+
+async function cancelMedicalEdit(){
+  for(const id of newMedicalReceiptIDs){
+    await idbDeleteMedia(id).catch(console.error);
+  }
+  pendingMedicalReceipts=[];
+  medicalOriginalReceiptIDs=new Set();
+  newMedicalReceiptIDs=new Set();
+  closeModal('medicalModal');
+  await updateStorageInfo();
+}
+
+async function saveMedical(){
+  try{
+    const id=medId.value||uid();
+    const record={
+      id,
+      date:medDate.value||today(),
+      hospital:medHospital.value.trim(),
+      reason:medReason.value.trim()||'진료',
+      dx:medDx.value.trim(),
+      note:medNote.value.trim(),
+      receipts:[...pendingMedicalReceipts]
+    };
+
+    const retained=new Set(record.receipts.map(x=>x.id));
+    for(const oldID of medicalOriginalReceiptIDs){
+      if(!retained.has(oldID)){
+        await idbDeleteMedia(oldID).catch(console.error);
+      }
+    }
+
+    const idx=pet().medical.findIndex(x=>x.id===id);
+    if(idx>=0) pet().medical[idx]=record;
+    else pet().medical.push(record);
+
+    pendingMedicalReceipts=[];
+    medicalOriginalReceiptIDs=new Set();
+    newMedicalReceiptIDs=new Set();
+    closeModal('medicalModal');
+    save();
+    await updateStorageInfo();
+  }catch(e){
+    console.error(e);
+    alert(e.message||'진료 기록 저장에 실패했습니다.');
+  }
+}
+
+async function deleteMedical(id){
+  const m=pet().medical.find(x=>x.id===id);
+  if(!m)return;
+  if(!confirm(`'${m.reason||'진료'}' 기록을 삭제할까요?`))return;
+
+  for(const r of (m.receipts||[])){
+    await idbDeleteMedia(r.id).catch(console.error);
+  }
+  pet().medical=pet().medical.filter(x=>x.id!==id);
+  save();
+  await updateStorageInfo();
+}
+
+function showReceipt(id){
+  const src=mediaURLCache[id];
+  if(!src){
+    alert('영수증 이미지를 불러오지 못했습니다.');
+    return;
+  }
+  receiptViewerImg.src=src;
+  receiptViewer.classList.add('show');
+}
+function renderDday(){const q=pet().profile,a=daysAlive(q.birth),nm=nextMilestone(pet());ageHeadline.textContent=`${q.name} · 태어난 지 ${a}일`;ageSummary.innerHTML=`<div style="font-size:34px;font-weight:900">${a}일째</div><div style="margin-top:7px">${ageText(q.birth)} · 생년월일 ${full(q.birth)}</div>`;nextMilestone.innerHTML=`<div class="row"><div><strong>${nm.days}일째 기념일</strong><small>${full(nm.date)}</small></div><div class="dday">${ddayLabel(nm.date)}</div></div>`;milestoneGrid.innerHTML=MILESTONES.map(m=>{const d=milestoneDate(q.birth,m),diff=Math.round((new Date(d+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000);return `<div class="milestone"><strong>${m}일째</strong><div class="date">${full(d)}</div><div class="state ${diff<0?'ddayPast':''}">${ddayLabel(d)}</div></div>`}).join('')}
+function openPet(id=''){
+  const x=id?data.pets.find(p=>p.id===id):null;
+  const q=x?.profile||{};
+  petId.value=x?.id||'';
+  petName.value=q.name||'';
+  petBirth.value=q.birth||today();
+  petBreed.value=q.breed||'';
+  petSex.value=q.sex||'수컷';
+  petNeutered.value=q.neutered||'미실시';
+  petHospital.value=q.hospital||'';
+  petPhone.value=q.phone||'';
+  petNote.value=q.note||'';
+  pendingPetPhoto=q.photo||'';
+  pendingPetOriginalPhoto=q.photo||'';
+  pendingPetNewPhotoID=null;
+  petPhotoInput.value='';
+  renderPetPhotoPreview();
+  petModal.classList.add('show');
+}
+async function selectPetPhoto(){
+  const f=petPhotoInput.files[0];
+  if(!f)return;
+  try{
+    if(pendingPetNewPhotoID){
+      await idbDeleteMedia(pendingPetNewPhotoID).catch(console.error);
+      pendingPetNewPhotoID=null;
+    }
+    let blob=f;
+    if((f.type||'').startsWith('image/')) blob=await compressImageToBlob(f);
+    const ref={id:uid(),name:(f.name||'profile.jpg').replace(/\.[^.]+$/,'.jpg'),type:'image/jpeg'};
+    await idbPutMedia({id:ref.id,name:ref.name,type:ref.type,blob,createdAt:new Date().toISOString()});
+    mediaURLCache[ref.id]=URL.createObjectURL(blob);
+    pendingPetPhoto=ref;
+    pendingPetNewPhotoID=ref.id;
+    renderPetPhotoPreview();
+    await updateStorageInfo();
+  }catch(e){
+    console.error(e);
+    alert('프로필 사진 저장에 실패했습니다.');
+  }
+}
+async function cancelPetEdit(){
+  if(pendingPetNewPhotoID){
+    await idbDeleteMedia(pendingPetNewPhotoID).catch(console.error);
+  }
+  pendingPetNewPhotoID=null;
+  pendingPetPhoto='';
+  pendingPetOriginalPhoto='';
+  closeModal('petModal');
+}
+async function savePet(){
+  try{
+
+  const name=petName.value.trim();
+  if(!name)return alert('이름을 입력하세요.');
+  const id=petId.value||uid();
+  const existing=data.pets.find(p=>p.id===id);
+
+  if(existing && isMediaRef(pendingPetOriginalPhoto) && !sameMediaRef(pendingPetOriginalPhoto,pendingPetPhoto)){
+    const widgetStillUsesOld=sameMediaRef(existing.profile.widgetPhoto,pendingPetOriginalPhoto);
+    if(!widgetStillUsesOld){
+      await idbDeleteMedia(pendingPetOriginalPhoto.id).catch(console.error);
+    }
+  }
+
+  const profile={
+    name,
+    birth:petBirth.value||today(),
+    breed:petBreed.value.trim(),
+    sex:petSex.value,
+    neutered:petNeutered.value,
+    photo:pendingPetPhoto||'',
+    widgetPhoto:existing?.profile?.widgetPhoto||'',
+    hospital:petHospital.value.trim(),
+    phone:petPhone.value.trim(),
+    note:petNote.value.trim()
+  };
+
+  if(existing){
+    existing.profile=profile;
+  }else{
+    data.pets.push({id,profile,records:[],routines:[],checks:{},medical:[]});
+    data.currentPetId=id;
+  }
+
+  pendingPetNewPhotoID=null;
+  pendingPetOriginalPhoto='';
+  closeModal('petModal');
+  save();
+  await updateStorageInfo();
+
+  }catch(e){
+    console.error('프로필 저장 오류',e);
+    alert('프로필 저장 중 오류가 발생했습니다: '+(e?.message||e));
+  }
+}
+async function deletePet(id){
+  if(data.pets.length<=1)return alert('반려견은 최소 1마리는 있어야 합니다.');
+  const x=data.pets.find(p=>p.id===id);
+  if(!x||!confirm(`${x.profile.name} 프로필과 모든 기록을 삭제할까요?`))return;
+
+  const ids=new Set();
+  if(isMediaRef(x.profile.photo))ids.add(x.profile.photo.id);
+  if(isMediaRef(x.profile.widgetPhoto))ids.add(x.profile.widgetPhoto.id);
+  for(const r of (x.records||[])) for(const m of (r.attachments||[])) if(m?.id)ids.add(m.id);
+  for(const visit of (x.medical||[])) for(const receipt of (visit.receipts||[])) if(receipt?.id)ids.add(receipt.id);
+  for(const mid of ids) await idbDeleteMedia(mid).catch(console.error);
+
+  data.pets=data.pets.filter(p=>p.id!==id);
+  if(data.currentPetId===id)data.currentPetId=data.pets[0].id;
+  save();
+  await updateStorageInfo();
+}
+function renderProfiles(){
+  const cp=pet();
+  currentProfileSummary.innerHTML=`<div class="profileCard" style="margin:0">
+    <img src="${profileMediaSrc(cp.profile.photo)||IRU_PHOTO}">
+    <div>
+      <strong>${cp.profile.name}</strong>
+      <small style="display:block;color:var(--muted);margin-top:3px">${cp.profile.breed} · ${full(cp.profile.birth)} · ${daysAlive(cp.profile.birth)}일 경과</small>
+      <small style="display:block;color:var(--muted);margin-top:3px">${cp.profile.hospital||'병원 미등록'}${cp.profile.phone?' · '+cp.profile.phone:''}</small>
+    </div>
+    <button class="btn secondary" onclick="openPet('${cp.id}')">수정</button>
+  </div>`;
+
+  profileList.innerHTML=data.pets.map(x=>`<div class="profileCard">
+    <img src="${profileMediaSrc(x.profile.photo)||IRU_PHOTO}">
+    <div>
+      <strong>${x.profile.name}</strong>
+      <small style="display:block;color:var(--muted);margin-top:3px">${x.profile.breed} · ${full(x.profile.birth)} · ${daysAlive(x.profile.birth)}일째</small>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" onclick="switchPet('${x.id}');openPet('${x.id}')">수정</button>
+      ${data.pets.length>1?`<button class="btn danger" onclick="deletePet('${x.id}')">삭제</button>`:''}
+    </div>
+  </div>`).join('');
+}
+quickPhoto.onchange=async()=>{
+  const f=quickPhoto.files[0];
+  if(!f)return;
+  try{
+    const q=pet().profile;
+    const old=q.photo;
+    const x=await fileToData(f);
+    q.photo=x;
+    if(!q.widgetPhoto) q.widgetPhoto=x;
+
+    if(isMediaRef(old) && !sameMediaRef(old,q.widgetPhoto)){
+      await idbDeleteMedia(old.id).catch(console.error);
+    }
+
+    quickPhoto.value='';
+    save();
+    await updateStorageInfo();
+  }catch(e){
+    console.error(e);
+    alert(e.message||'프로필 사진을 저장하지 못했습니다.');
+  }
+};
+
+widgetPhotoInput.onchange=async()=>{
+  const f=widgetPhotoInput.files[0];
+  if(!f)return;
+  try{
+    const q=pet().profile;
+    const old=q.widgetPhoto;
+    const x=await fileToData(f);
+    q.widgetPhoto=x;
+
+    if(isMediaRef(old) && !sameMediaRef(old,q.photo)){
+      await idbDeleteMedia(old.id).catch(console.error);
+    }
+
+    widgetPhotoInput.value='';
+    save();
+    await updateStorageInfo();
+  }catch(e){
+    console.error(e);
+    alert(e.message||'위젯 배경사진을 저장하지 못했습니다.');
+  }
+};
+
+async function clearWidgetPhoto(){
+  const q=pet().profile;
+  const old=q.widgetPhoto;
+  q.widgetPhoto='';
+  if(isMediaRef(old) && !sameMediaRef(old,q.photo)){
+    await idbDeleteMedia(old.id).catch(console.error);
+  }
+  save();
+  await updateStorageInfo();
+}
+function closeModal(id){document.getElementById(id).classList.remove('show');rType.disabled=false}
+
+
+async function clearDemoDataForV03(){
+  const MIGRATION_KEY='pet-health-v03-demo-cleaned';
+  if(localStorage.getItem(MIGRATION_KEY)==='1') return;
+
+  const referencedBefore=new Set();
+  for(const p of (data?.pets||[])){
+    for(const r of (p.records||[])){
+      for(const m of (r.attachments||[])) if(m?.id) referencedBefore.add(m.id);
+    }
+    for(const visit of (p.medical||[])){
+      for(const receipt of (visit.receipts||[])) if(receipt?.id) referencedBefore.add(receipt.id);
+    }
+  }
+
+  for(const p of (data?.pets||[])){
+    p.records=[];
+    p.routines=[];
+    p.checks={};
+    p.medical=[];
+  }
+
+  for(const id of referencedBefore){
+    await idbDeleteMedia(id).catch(console.error);
+  }
+
+  saveRaw(data);
+  localStorage.setItem(MIGRATION_KEY,'1');
+}
+
+async function updateStorageInfo(){
+  if(!window.storageInfo) return;
+  try{
+    if(navigator.storage?.estimate){
+      const e=await navigator.storage.estimate();
+      const used=e.usage||0, quota=e.quota||0;
+      const mb=x=>(x/1024/1024).toFixed(x>100*1024*1024?0:1);
+      const persisted=navigator.storage.persisted?await navigator.storage.persisted():false;
+      storageInfo.textContent=`약 ${mb(used)} MB 사용 / ${mb(quota)} MB 한도 · ${persisted?'보호됨':'일반 저장'}`;
+    }else{
+      storageInfo.textContent='이 브라우저에서는 저장공간 정보를 표시할 수 없습니다.';
+    }
+  }catch(e){
+    storageInfo.textContent='저장공간 정보를 확인할 수 없습니다.';
+  }
+}
+async function requestPersistentStorage(){
+  if(!navigator.storage?.persist){
+    alert('이 환경에서는 저장공간 보호 요청을 지원하지 않습니다.');
+    return;
+  }
+  const ok=await navigator.storage.persist();
+  await updateStorageInfo();
+  alert(ok?'가능한 범위에서 지속 저장 보호가 적용되었습니다.':'브라우저가 지속 저장 요청을 허용하지 않았습니다. 백업 기능을 함께 사용해 주세요.');
+}
+async function exportBackup(){
+  try{
+    const media=await idbGetAllMedia();
+    const packed=[];
+    for(const m of media){
+      packed.push({
+        id:m.id,
+        name:m.name,
+        type:m.type,
+        createdAt:m.createdAt||null,
+        data:await blobToDataURL(m.blob)
+      });
+    }
+    const backup={
+      format:'pet-health-pwa-backup',
+      version:2,
+      exportedAt:new Date().toISOString(),
+      appData:data,
+      media:packed
+    };
+    const blob=new Blob([JSON.stringify(backup)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=`pet-health-backup-${today()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }catch(e){
+    console.error(e);
+    alert('백업 파일을 만드는 중 오류가 발생했습니다.');
+  }
+}
+async function importBackupFile(){
+  const file=backupImportInput.files[0];
+  if(!file)return;
+  try{
+    const text=await file.text();
+    const backup=JSON.parse(text);
+    if(backup?.format!=='pet-health-pwa-backup'||!backup.appData||!Array.isArray(backup.media)){
+      throw new Error('지원하는 백업 파일이 아닙니다.');
+    }
+    if(!confirm('현재 기록을 백업 파일의 내용으로 교체할까요?')) {
+      backupImportInput.value='';
+      return;
+    }
+    await idbClearMedia();
+    for(const m of backup.media){
+      const blob=dataURLToBlob(m.data);
+      await idbPutMedia({id:m.id,name:m.name||'첨부파일',type:m.type||blob.type,createdAt:m.createdAt||new Date().toISOString(),blob});
+    }
+    data=backup.appData;
+    if(!saveRaw(data)) throw new Error('기록 저장에 실패했습니다.');
+    backupImportInput.value='';
+    await warmMediaCache();
+    renderAll();
+    await updateStorageInfo();
+    alert('백업 복원이 완료되었습니다.');
+  }catch(e){
+    console.error(e);
+    alert(e.message||'백업 복원에 실패했습니다.');
+  }
+}
+
+function agg(type,fn){const out={};pet().records.filter(r=>r.type===type).forEach(r=>out[r.date]=(out[r.date]||0)+fn(r));return Object.entries(out).sort((a,b)=>a[0].localeCompare(b[0])).map(([date,value])=>({date,value}))}
+
+function prep(c){
+  const ratio=devicePixelRatio||1,w=c.getBoundingClientRect().width,h=270;
+  c.width=Math.max(320,w)*ratio;c.height=h*ratio;
+  const ctx=c.getContext('2d');
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  return {ctx,w:Math.max(320,w),h};
+}
+function niceMax(v){
+  if(v<=5)return Math.max(5,Math.ceil(v));
+  if(v<=10)return Math.ceil(v/2)*2;
+  if(v<=50)return Math.ceil(v/5)*5;
+  return Math.ceil(v/10)*10;
+}
+
+function addDays(dateStr,days){
+  const d=new Date(dateStr+'T00:00:00');
+  d.setDate(d.getDate()+days);
+  return iso(d);
+}
+function continuousSeries(points){
+  if(!points.length)return [];
+  const sorted=[...points].sort((a,b)=>a.date.localeCompare(b.date));
+  const byDate={};
+  sorted.forEach(p=>{ byDate[p.date]=p.value; });
+  const out=[];
+  let d=sorted[0].date;
+  const end=sorted[sorted.length-1].date;
+  let guard=0;
+  while(d<=end && guard<5000){
+    out.push({date:d,value:Object.prototype.hasOwnProperty.call(byDate,d)?Number(byDate[d]):null});
+    const next=addDays(d,1);
+    if(next===d) break;
+    d=next;
+    guard++;
+  }
+  return out;
+}
+
+function chartDateLabels(ctx,pts,pad,iw,h){
+  ctx.fillStyle='#8b93a2';
+  ctx.font='11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  ctx.textAlign='center';
+  const maxLabels=Math.max(5,Math.floor(iw/62));
+  const step=Math.max(1,Math.ceil(pts.length/maxLabels));
+  pts.forEach((p,i)=>{
+    if(i%step===0||i===pts.length-1){
+      const x=pad.l+(pts.length===1?iw/2:iw*i/(pts.length-1));
+      ctx.fillText(fmt(p.date),x,h-9);
+    }
+  });
+}
+function drawYAxis(ctx,pad,iw,ih,min,max,ticks,formatter,unit){
+  ctx.font='11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let i=0;i<=ticks;i++){
+    const frac=i/ticks;
+    const y=pad.t+ih*(1-frac);
+    const v=min+(max-min)*frac;
+    ctx.strokeStyle=i===0?'#d7dce5':'#edf0f4';
+    ctx.lineWidth=i===0?1.3:1;
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+iw,y);ctx.stroke();
+    ctx.fillStyle='#77808f';
+    ctx.fillText(formatter(v),pad.l-9,y);
+  }
+  ctx.fillStyle='#9aa1ad';
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  ctx.fillText(unit,pad.l,pad.t-6);
+}
+function line(c,pts,opts={}){
+  const {ctx,w,h}=prep(c);ctx.clearRect(0,0,w,h);
+  if(!pts.length){ctx.fillStyle='#7c8492';ctx.font='13px sans-serif';ctx.fillText('데이터 없음',20,30);return}
+
+  const actual=pts.filter(p=>p.value!==null&&p.value!==undefined&&Number.isFinite(Number(p.value)));
+  if(!actual.length){ctx.fillStyle='#7c8492';ctx.font='13px sans-serif';ctx.fillText('데이터 없음',20,30);return}
+
+  const pad={l:58,r:18,t:28,b:34},iw=w-pad.l-pad.r,ih=h-pad.t-pad.b;
+  const vals=actual.map(p=>Number(p.value));
+
+  let mn,mx,ticks,step;
+  if(Number.isFinite(opts.fixedMin) && Number.isFinite(opts.fixedMax) && Number.isFinite(opts.fixedStep)){
+    mn=opts.fixedMin; mx=opts.fixedMax; step=opts.fixedStep;
+    ticks=Math.round((mx-mn)/step);
+  }else{
+    mn=Math.min(...vals); mx=Math.max(...vals);
+    if(opts.zeroMin) mn=0;
+    else{
+      const spread=Math.max(mx-mn,Math.abs(mx)*.04||1);
+      mn=mn-spread*.35; mx=mx+spread*.35;
+    }
+    if(mx===mn)mx=mn+1;
+    ticks=4; step=(mx-mn)/ticks;
+  }
+
+  const fmtY=opts.integer?(v=>String(Math.round(v))):(v=>v.toFixed(opts.decimals??1));
+
+  ctx.font='11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let i=0;i<=ticks;i++){
+    const v=mn+step*i;
+    const y=pad.t+ih*(1-(v-mn)/(mx-mn));
+    ctx.strokeStyle=i===0?'#d7dce5':'#edf0f4';
+    ctx.lineWidth=i===0?1.3:1;
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+iw,y);ctx.stroke();
+    ctx.fillStyle='#77808f';
+    ctx.fillText(fmtY(v),pad.l-9,y);
+  }
+  ctx.fillStyle='#9aa1ad';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  ctx.fillText(opts.unit||'',pad.l,pad.t-6);
+
+  const X=i=>pad.l+(pts.length===1?iw/2:iw*i/(pts.length-1));
+  const Y=v=>pad.t+(mx-v)/(mx-mn)*ih;
+
+  const actualIndexed=pts.map((p,i)=>({p,i}))
+    .filter(x=>x.p.value!==null&&x.p.value!==undefined&&Number.isFinite(Number(x.p.value)));
+
+  // Area follows the line across missing dates, but no values/points are invented.
+  const grad=ctx.createLinearGradient(0,pad.t,0,pad.t+ih);
+  grad.addColorStop(0,'rgba(77,120,255,.18)');
+  grad.addColorStop(1,'rgba(77,120,255,0)');
+  ctx.beginPath();
+  actualIndexed.forEach((x,j)=>{
+    const clipped=Math.min(mx,Math.max(mn,Number(x.p.value)));
+    j?ctx.lineTo(X(x.i),Y(clipped)):ctx.moveTo(X(x.i),Y(clipped));
+  });
+  ctx.lineTo(X(actualIndexed[actualIndexed.length-1].i),pad.t+ih);
+  ctx.lineTo(X(actualIndexed[0].i),pad.t+ih);
+  ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+
+  // Connect the real measurements across gaps.
+  ctx.strokeStyle='#4d78ff';ctx.lineWidth=2.6;ctx.beginPath();
+  actualIndexed.forEach((x,j)=>{
+    const clipped=Math.min(mx,Math.max(mn,Number(x.p.value)));
+    j?ctx.lineTo(X(x.i),Y(clipped)):ctx.moveTo(X(x.i),Y(clipped));
+  });
+  ctx.stroke();
+
+  // Mark only dates that actually have a recorded value.
+  actualIndexed.forEach(x=>{
+    const clipped=Math.min(mx,Math.max(mn,Number(x.p.value)));
+    ctx.beginPath();ctx.arc(X(x.i),Y(clipped),4.2,0,Math.PI*2);
+    ctx.fillStyle='#fff';ctx.fill();
+    ctx.lineWidth=2.2;ctx.strokeStyle='#4d78ff';ctx.stroke();
+  });
+
+  chartDateLabels(ctx,pts,pad,iw,h);
+}
+function roundedBar(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h);
+  ctx.lineTo(x,y+h);
+  ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+function bars(c,pts,opts={}){
+  const {ctx,w,h}=prep(c);ctx.clearRect(0,0,w,h);
+  if(!pts.length){ctx.fillStyle='#7c8492';ctx.font='13px sans-serif';ctx.fillText('데이터 없음',20,30);return}
+  const pad={l:52,r:18,t:28,b:34},iw=w-pad.l-pad.r,ih=h-pad.t-pad.b;
+  const rawMax=Math.max(...pts.map(p=>Number(p.value)),1);
+  const mx=niceMax(rawMax);
+  drawYAxis(ctx,pad,iw,ih,0,mx,Math.min(mx,5),v=>String(Math.round(v)),opts.unit||'회');
+  const slot=iw/pts.length,bw=Math.min(26,slot*.62);
+
+  pts.forEach((p,i)=>{
+    const cx=pad.l+slot*(i+.5);
+    const bh=Math.max(2,ih*Number(p.value)/mx);
+    const y=pad.t+ih-bh;
+    const grad=ctx.createLinearGradient(0,y,0,y+bh);
+    grad.addColorStop(0,'#5f87ff');
+    grad.addColorStop(1,'#4d78ff');
+    roundedBar(ctx,cx-bw/2,y,bw,bh,6);
+    ctx.fillStyle=grad;ctx.fill();
+
+    // value label over bar
+    ctx.fillStyle='#586172';ctx.font='11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='bottom';
+    ctx.fillText(String(p.value),cx,Math.max(pad.t+12,y-5));
+  });
+
+  ctx.fillStyle='#8b93a2';ctx.font='11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  const step=Math.max(1,Math.ceil(pts.length/6));
+  pts.forEach((p,i)=>{if(i%step===0||i===pts.length-1)ctx.fillText(fmt(p.date),pad.l+slot*(i+.5),h-9)});
+}
+function drawCharts(){
+  analysisPet.textContent=pet().profile.name;
+  const weights=pet().records.filter(r=>r.type==='weight').sort((a,b)=>a.date.localeCompare(b.date)).map(r=>({date:r.date,value:Number(r.value)})).slice(-30);
+  const food=agg('meal',r=>Number(r.consumed||0)).slice(-30);
+  const stool=agg('stool',r=>Number(r.count||0)).slice(-30);
+  const cough={};
+  pet().records.filter(r=>r.type==='symptom'&&r.name==='기침').forEach(r=>cough[r.date]=(cough[r.date]||0)+Number(r.count||0));
+  const coughPts=Object.entries(cough).sort((a,b)=>a[0].localeCompare(b[0])).map(([date,value])=>({date,value})).slice(-30);
+
+  line(weightChart,continuousSeries(weights),{unit:'kg',integer:true,fixedMin:0,fixedMax:8,fixedStep:2});
+  line(foodChart,continuousSeries(food),{unit:'g',integer:true,fixedMin:20,fixedMax:100,fixedStep:10});
+  bars(stoolChart,stool,{unit:'회'});
+  bars(coughChart,coughPts,{unit:'회'});
+}
+function renderAll(){renderSwitch();renderHome();renderRecords(document.querySelector('.tab.active')?.dataset.filter||'all');renderMedical();renderDday();renderProfiles();drawCharts()}
+window.onresize=()=>{if(analysis.classList.contains('active'))drawCharts()};
+async function boot(){
+  data=load();
+  await migrateLegacyMedia();
+  await clearDemoDataForV03();
+  await warmMediaCache();
+  renderAll();
+  await updateStorageInfo();
+}
+boot().catch(err=>{
+  console.error(err);
+  alert('앱 초기화 중 오류가 발생했습니다. 페이지를 새로고침해 주세요.');
+});
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => {
+      console.warn('Service Worker registration failed:', err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
