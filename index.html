@@ -39,11 +39,21 @@
 <meta name="apple-mobile-web-app-title" content="반려견 건강">
 <meta name="format-detection" content="telephone=yes">
 
+
+<style>
+.walkTimerCard{padding:18px;background:linear-gradient(135deg,rgba(77,120,255,.12),rgba(77,120,255,.03));border:1px solid rgba(77,120,255,.18);border-radius:20px}
+.walkTimerDisplay{font-variant-numeric:tabular-nums;font-size:clamp(34px,8vw,54px);font-weight:800;letter-spacing:1px;text-align:center;margin:10px 0 14px}
+.walkTimerActions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.walkTimerStatus{text-align:center;color:var(--muted);font-size:13px;min-height:20px}
+.walkFormGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.walkFormGrid{grid-template-columns:1fr}.walkTimerActions .btn{flex:1;min-width:92px}}
+</style>
+
 </head>
 <body>
 <div class="shell">
 <aside class="side">
- <div class="brand">반려견 건강관리<small>iPhone PWA v0.5</small></div>
+ <div class="brand">반려견 건강관리<small>iPhone PWA v0.6</small></div>
  <div id="petSwitch" class="petSwitch"></div>
  <button class="nav active" data-view="home">오늘</button>
  <button class="nav" data-view="records">기록</button>
@@ -80,6 +90,17 @@
   <div class="card metric"><div class="k">오늘 섭취량</div><div class="v" id="mFood"></div><div class="s" id="mFoodSub"></div></div>
   <div class="card metric"><div class="k">오늘 대변</div><div class="v" id="mStool"></div><div class="s" id="mStoolSub"></div></div>
  </div>
+ <div class="card walkTimerCard" style="margin-bottom:15px">
+  <div class="sectionTitle"><h2>산책 스톱워치</h2><span id="homeWalkStatus">대기 중</span></div>
+  <div id="homeWalkTimer" class="walkTimerDisplay">00:00:00</div>
+  <div class="walkTimerActions">
+   <button id="homeWalkStartBtn" class="btn" onclick="startWalkTimer()">시작</button>
+   <button id="homeWalkPauseBtn" class="btn secondary" onclick="pauseWalkTimer()">일시정지</button>
+   <button class="btn secondary" onclick="resetWalkTimer()">초기화</button>
+   <button class="btn" onclick="finishWalkTimer()">종료·기록</button>
+  </div>
+  <div class="note" style="margin-top:10px">앱을 잠시 닫거나 화면이 잠겨도 시작 시각을 기준으로 시간이 이어집니다.</div>
+ </div>
  <div class="grid2">
   <div class="card"><div class="sectionTitle"><h2>오늘 약·영양제</h2><button class="btn secondary" onclick="go('medical')">관리</button></div><div id="homeChecklist" class="rows"></div></div>
   <div class="card"><div class="sectionTitle"><h2>다음 성장 기념일</h2><button class="btn secondary" onclick="go('dday')">전체 보기</button></div><div id="homeDday"></div></div>
@@ -104,7 +125,7 @@
 
 <section id="records" class="view">
  <div class="toolbar"><h1>기록</h1><button class="btn" onclick="openRecord()">+ 기록 추가</button></div>
- <div class="card"><div class="tabs"><button class="tab active" data-filter="all">전체</button><button class="tab" data-filter="meal">식사</button><button class="tab" data-filter="weight">체중</button><button class="tab" data-filter="stool">배변</button><button class="tab" data-filter="symptom">증상</button></div><div id="recordList"></div></div>
+ <div class="card"><div class="tabs"><button class="tab active" data-filter="all">전체</button><button class="tab" data-filter="meal">식사</button><button class="tab" data-filter="weight">체중</button><button class="tab" data-filter="stool">배변</button><button class="tab" data-filter="walk">산책</button><button class="tab" data-filter="symptom">증상</button></div><div id="recordList"></div></div>
 </section>
 
 <section id="analysis" class="view">
@@ -112,7 +133,7 @@
  <div class="chartCard"><div class="sectionTitle"><h2>체중</h2><span>kg</span></div><div class="chartMeta">측정일별 체중 변화 · 기록 없는 날짜는 점 없이 날짜 축만 유지</div><canvas id="weightChart"></canvas></div>
  <div class="chartCard"><div class="sectionTitle"><h2>실제 사료 섭취량</h2><span>g/day</span></div><div class="chartMeta">하루 총 실제 섭취량 · 기록 없는 날짜는 점 없이 날짜 축만 유지</div><canvas id="foodChart"></canvas></div>
  <div class="chartCard"><div class="sectionTitle"><h2>배변 횟수</h2><span>회/day</span></div><div class="chartMeta">일별 총 배변 횟수</div><canvas id="stoolChart"></canvas></div>
- <div class="chartCard"><div class="sectionTitle"><h2>기침 횟수</h2><span>회/day</span></div><div class="chartMeta">기록된 일별 기침 횟수</div><canvas id="coughChart"></canvas></div>
+ <div class="chartCard"><div class="sectionTitle"><h2>산책 시간</h2><span>분/day</span></div><div class="chartMeta">일별 총 산책 시간</div><canvas id="walkChart"></canvas></div>
 </section>
 
 <section id="medical" class="view">
@@ -166,10 +187,26 @@
 
 <div id="recordModal" class="modalBack"><div class="modal">
  <h3 id="recordTitle">기록 추가</h3><input id="recordEditId" type="hidden">
- <div class="form2"><div class="field"><label>종류</label><select id="rType" onchange="syncRecordForm()"><option value="meal">식사</option><option value="weight">체중</option><option value="stool">배변</option><option value="symptom">증상</option></select></div><div class="field"><label>날짜</label><input id="rDate" type="date"></div></div>
- <div id="mealForm"><div class="field" style="margin-top:10px"><label>사료별 급여량</label></div><div id="mealItems"></div><button class="btn secondary" style="margin-top:7px" onclick="addMealItem()">+ 사료 추가</button><div class="form2" style="margin-top:10px"><div class="field"><label>남은 양(g)</label><input id="mealRemain" type="number" min="0" value="0" oninput="mealSummary()"></div><div class="field"><label>식사</label><select id="mealSlot"><option>아침</option><option>점심</option><option>저녁</option><option>간식</option></select></div></div><div class="summary"><span>총 급여</span><strong id="mealTotal"></strong></div><div class="summary"><span>실제 섭취</span><strong id="mealConsumed"></strong></div></div>
+ <div class="form2"><div class="field"><label>종류</label><select id="rType" onchange="syncRecordForm()"><option value="meal">식사</option><option value="weight">체중</option><option value="stool">배변</option><option value="walk">산책</option><option value="symptom">증상</option></select></div><div class="field"><label>날짜</label><input id="rDate" type="date"></div></div>
+ <div id="mealForm"><div class="field" style="margin-top:10px"><label>먹은 사료량</label></div><div id="mealItems"></div><button class="btn secondary" style="margin-top:7px" onclick="addMealItem()">+ 사료 추가</button><div class="field" style="margin-top:10px"><label>식사</label><select id="mealSlot"><option>아침</option><option>점심</option><option>저녁</option><option>간식</option></select></div><div class="summary"><span>총 섭취량</span><strong id="mealConsumed"></strong></div><div class="note">실제로 먹은 양을 바로 입력합니다.</div></div>
  <div id="weightForm" style="display:none;margin-top:10px"><div class="field"><label>체중(kg)</label><input id="weightValue" type="number" step="0.01"></div></div>
  <div id="stoolForm" style="display:none;margin-top:10px"><div class="form2"><div class="field"><label>횟수</label><input id="stoolCount" type="number" min="0" value="1"></div><div class="field"><label>상태</label><select id="stoolState"><option>정상</option><option>단단함</option><option>무름</option><option>설사</option><option>점액</option><option>혈변</option></select></div></div></div>
+ <div id="walkForm" style="display:none;margin-top:10px">
+  <div class="walkTimerCard">
+   <div id="recordWalkTimer" class="walkTimerDisplay">00:00:00</div>
+   <div id="recordWalkStatus" class="walkTimerStatus">대기 중</div>
+   <div class="walkTimerActions">
+    <button type="button" class="btn" onclick="startWalkTimer()">시작</button>
+    <button type="button" class="btn secondary" onclick="pauseWalkTimer()">일시정지</button>
+    <button type="button" class="btn secondary" onclick="resetWalkTimer()">초기화</button>
+    <button type="button" class="btn" onclick="applyWalkTimerToForm()">시간 입력</button>
+   </div>
+  </div>
+  <div class="walkFormGrid" style="margin-top:10px">
+   <div class="field"><label>산책 시간(분)</label><input id="walkMinutes" type="number" min="0" step="1" value="0"></div>
+   <div class="field"><label>산책 시작 시각(선택)</label><input id="walkStartTime" type="time"></div>
+  </div>
+ </div>
  <div id="symptomForm" style="display:none;margin-top:10px"><div class="form2"><div class="field"><label>증상</label><select id="symptomName"><option>기침</option><option>재채기</option><option>구토</option><option>눈물</option><option>눈곱</option><option>귀 긁음</option><option>귀 냄새</option><option>귀지</option><option>발 핥음</option><option>식욕 감소</option><option>무기력</option></select></div><div class="field"><label>횟수</label><input id="symptomCount" type="number" min="0" value="1"></div></div></div>
  <div id="mediaForm" style="display:none;margin-top:10px"><div class="field"><label>사진·동영상 첨부</label><input id="mediaInput" type="file" accept="image/*,video/*" multiple onchange="selectMedia()"></div><div id="editMediaGrid" class="mediaGrid"></div><div class="note">사진·동영상은 기록 데이터와 분리해 기기 내부 IndexedDB에 저장합니다. 사진은 자동 축소합니다.</div></div>
  <div class="field" style="margin-top:10px"><label>메모</label><textarea id="rNote"></textarea></div>
@@ -386,6 +423,8 @@ const BOMI_PHOTO="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5v
 const MILESTONES=[100,200,300,400,500,600,700,800,900,1000,1500,2000,3000,5000];
 let pendingMedia=[], pendingPetPhoto='', pendingPetOriginalPhoto='', pendingPetNewPhotoID=null;
 let pendingMedicalReceipts=[], medicalOriginalReceiptIDs=new Set(), newMedicalReceiptIDs=new Set();
+const WALK_TIMER_KEY='pet-health-walk-timers-v1';
+let walkTimerInterval=null;
 
 function iso(d){
   const y=d.getFullYear();
@@ -400,7 +439,7 @@ function defaultPet(name,birth,breed,sex,photo){
  const bronch=uid(), heart=uid(); const rec=[];
  const weights=[3.02,3.05,3.08,3.12,3.15,3.18,3.20,3.22,3.24,3.25,3.27,3.29,3.30,3.31];
  const foods=[64,61,68,70,58,66,72,69,74,67,71,63,69,68]; const stools=[2,2,3,2,2,3,2,2,3,2,2,2,3,2]; const cough=[2,3,2,4,3,2,3,2,2,3,4,3,2,3];
- for(let i=0;i<14;i++){const d=offset(i-13);rec.push({id:uid(),type:'weight',date:d,value:weights[i],note:''});rec.push({id:uid(),type:'meal',date:d,slot:'아침/저녁',items:[{name:'건식사료 A',amount:50},{name:'건식사료 B',amount:20},{name:'습식사료',amount:10}],remain:80-foods[i],consumed:foods[i],note:''});rec.push({id:uid(),type:'stool',date:d,count:stools[i],state:i===4?'무름':'정상',note:'',attachments:[]});rec.push({id:uid(),type:'symptom',date:d,name:'기침',count:cough[i],note:'',attachments:[]})}
+ for(let i=0;i<14;i++){const d=offset(i-13);rec.push({id:uid(),type:'weight',date:d,value:weights[i],note:''});rec.push({id:uid(),type:'meal',date:d,slot:'아침/저녁',items:[{name:'사료',amount:foods[i]}],consumed:foods[i],note:''});rec.push({id:uid(),type:'stool',date:d,count:stools[i],state:i===4?'무름':'정상',note:'',attachments:[]});rec.push({id:uid(),type:'symptom',date:d,name:'기침',count:cough[i],note:'',attachments:[]})}
  rec.push({id:uid(),type:'stool',date:offset(-2),count:1,state:'무름',note:'병원에서 보여주기 위한 데모 첨부 사진',attachments:[{id:uid(),name:'배변_데모.jpg',type:'image/svg+xml',data:DEMO_STOOL}]});
  rec.push({id:uid(),type:'symptom',date:offset(-1),name:'기침',count:2,note:'기침 동영상 데모',attachments:[{id:uid(),name:'기침_데모.mp4',type:'video/mp4',data:DEMO_VIDEO}]});
  const checks={};for(let i=-13;i<=0;i++){const d=offset(i);checks[d]={};if(![-7,-3].includes(i))checks[d][bronch]=true;if(new Date(d+'T00:00:00').getDate()===1)checks[d][heart]=true}
@@ -423,9 +462,124 @@ function latest(type){return [...pet().records].filter(r=>r.type===type).sort((a
 function due(r,date){if(!r.active||date<r.start)return false;return r.schedule==='daily'||(r.schedule==='monthly'&&new Date(date+'T00:00:00').getDate()===Number(r.day||1))} function isChecked(date,id){return !!pet().checks?.[date]?.[id]}
 function toggleCheck(date,id,on){if(!pet().checks[date])pet().checks[date]={};pet().checks[date][id]=on;save()}
 function checklistHtml(date){const d=pet().routines.filter(r=>due(r,date));if(!d.length)return '<div class="empty">오늘 예정 없음</div>';return d.map(r=>`<label class="row" style="cursor:pointer"><div style="display:flex;gap:9px;align-items:center"><input style="width:18px;height:18px" type="checkbox" ${isChecked(date,r.id)?'checked':''} onchange="toggleCheck('${date}','${r.id}',this.checked)"><div><strong>${r.name}</strong><small>${r.type} · ${r.dose||''} · ${r.schedule==='daily'?'매일':`매월 ${r.day}일`}</small></div></div><span>${isChecked(date,r.id)?'완료':'미완료'}</span></label>`).join('')}
-function renderHome(){const p=pet(),q=p.profile;heroPhoto.src=profileMediaSrc(q.photo)||IRU_PHOTO;heroName.textContent=q.name;heroChips.innerHTML=`<span class="chip">생년월일 ${full(q.birth)}</span><span class="chip">${ageText(q.birth)}</span><span class="chip">${q.breed}</span><span class="chip">${q.sex}</span>`;mAgeDays.textContent=daysAlive(q.birth)+'일';mAgeText.textContent=(daysAlive(q.birth)+1)+'일째 · '+ageText(q.birth);const w=latest('weight');mWeight.textContent=w?Number(w.value).toFixed(2)+' kg':'-';mWeightSub.textContent=w?fmt(w.date)+' 측정':'';const f=daily('meal',today(),r=>Number(r.consumed||0)),sup=daily('meal',today(),r=>(r.items||[]).reduce((s,i)=>s+Number(i.amount||0),0));mFood.textContent=f+' g';mFoodSub.textContent=sup?`총 급여 ${sup} g`:'';const st=daily('stool',today(),r=>Number(r.count||0));mStool.textContent=st+'회';mStoolSub.textContent='배변 상태 기록 포함';homeChecklist.innerHTML=checklistHtml(today());const nm=nextMilestone(p);homeDday.innerHTML=`<div class="row"><div><strong>${nm.days}일째 기념일</strong><small>${full(nm.date)}</small></div><div class="dday">${ddayLabel(nm.date)}</div></div>`;const widgetBg=profileMediaSrc(q.widgetPhoto||q.photo)||'';widgetMount.innerHTML=`<div class="widgetPreview" style="${widgetBg?`background-image:url('${widgetBg}')`:''}"><div class="top"><span>${q.name} 성장 기록</span><span>${daysAlive(q.birth)}일</span></div><div class="main"><div><div class="title">${nm.days}일째 기념일</div><div style="color:#e7eaf0;margin-top:5px">${full(nm.date)}</div></div><div class="num">${ddayLabel(nm.date)}</div></div></div>`;emergencyHome.innerHTML=q.phone?`<div class="row"><div><strong>${q.hospital||'응급 동물병원'}</strong><small>${q.phone}</small></div><a class="btn" href="tel:${q.phone.replace(/[^0-9+]/g,'')}">전화</a></div>`:'<div class="empty">프로필에서 병원을 등록하세요.</div>'}
-function renderRecords(filter='all'){let list=[...pet().records].sort((a,b)=>b.date.localeCompare(a.date));if(filter!=='all')list=list.filter(r=>r.type===filter);recordList.innerHTML=list.map(r=>{let title='',d='';if(r.type==='meal'){const total=(r.items||[]).reduce((s,i)=>s+Number(i.amount||0),0);title=`식사 · ${r.slot||''}`;d=`급여 ${total} g / 남음 ${r.remain||0} g / 섭취 ${r.consumed||0} g`}if(r.type==='weight'){title='체중';d=Number(r.value).toFixed(2)+' kg'}if(r.type==='stool'){title='배변';d=`${r.count}회 · ${r.state}`}if(r.type==='symptom'){title=`증상 · ${r.name}`;d=`${r.count}회`}const media=(r.attachments||[]).length?`<div class="mediaGrid">${r.attachments.map((m,i)=>`<div class="mediaItem">${m.type.startsWith('video/')?`<video src="${mediaSrc(m)}" controls playsinline preload="metadata"></video>`:`<img src="${mediaSrc(m)}" alt="첨부사진">`}<small>${m.name}</small></div>`).join('')}</div>`:'';return `<div class="record"><div><strong>${title}</strong><small>${fmt(r.date)} · ${d}${r.note?' · '+r.note:''}</small>${media}</div><div class="actions"><button class="btn secondary" onclick="openRecord('${r.id}')">수정</button><button class="btn danger" onclick="deleteRecord('${r.id}')">삭제</button></div></div>`}).join('')||'<div class="empty">기록 없음</div>'}
-function syncRecordForm(){const t=rType.value;mealForm.style.display=t==='meal'?'block':'none';weightForm.style.display=t==='weight'?'block':'none';stoolForm.style.display=t==='stool'?'block':'none';symptomForm.style.display=t==='symptom'?'block':'none';mediaForm.style.display=(t==='stool'||t==='symptom')?'block':'none'}
+
+function loadWalkTimers(){
+  try{return JSON.parse(localStorage.getItem(WALK_TIMER_KEY)||'{}')}catch(e){return {}}
+}
+function saveWalkTimers(v){
+  localStorage.setItem(WALK_TIMER_KEY,JSON.stringify(v));
+}
+function currentWalkTimer(){
+  const all=loadWalkTimers();
+  return all[pet().id]||{running:false,startedAt:null,accumulated:0,date:today(),startClock:''};
+}
+function setCurrentWalkTimer(timer){
+  const all=loadWalkTimers();
+  all[pet().id]=timer;
+  saveWalkTimers(all);
+  renderWalkTimer();
+}
+function walkElapsedSeconds(timer=currentWalkTimer()){
+  const runningPart=timer.running&&timer.startedAt?Math.max(0,(Date.now()-timer.startedAt)/1000):0;
+  return Math.max(0,Number(timer.accumulated||0)+runningPart);
+}
+function formatDuration(totalSeconds){
+  const sec=Math.floor(Math.max(0,totalSeconds));
+  const h=String(Math.floor(sec/3600)).padStart(2,'0');
+  const m=String(Math.floor((sec%3600)/60)).padStart(2,'0');
+  const s=String(sec%60).padStart(2,'0');
+  return `${h}:${m}:${s}`;
+}
+function renderWalkTimer(){
+  const timer=currentWalkTimer();
+  const elapsed=walkElapsedSeconds(timer);
+  const display=formatDuration(elapsed);
+  if(window.homeWalkTimer)homeWalkTimer.textContent=display;
+  if(window.recordWalkTimer)recordWalkTimer.textContent=display;
+  const status=timer.running?'측정 중':elapsed>0?'일시정지':'대기 중';
+  if(window.homeWalkStatus)homeWalkStatus.textContent=status;
+  if(window.recordWalkStatus)recordWalkStatus.textContent=status;
+  if(window.homeWalkStartBtn)homeWalkStartBtn.textContent=elapsed>0&&!timer.running?'계속':'시작';
+}
+function ensureWalkTimerInterval(){
+  if(walkTimerInterval)return;
+  walkTimerInterval=setInterval(renderWalkTimer,1000);
+}
+function startWalkTimer(){
+  const timer=currentWalkTimer();
+  if(timer.running)return;
+  const now=new Date();
+  timer.running=true;
+  timer.startedAt=Date.now();
+  if(!timer.date)timer.date=today();
+  if(!timer.startClock){
+    timer.startClock=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  }
+  setCurrentWalkTimer(timer);
+  ensureWalkTimerInterval();
+}
+function pauseWalkTimer(){
+  const timer=currentWalkTimer();
+  if(timer.running){
+    timer.accumulated=walkElapsedSeconds(timer);
+    timer.running=false;
+    timer.startedAt=null;
+    setCurrentWalkTimer(timer);
+  }
+}
+function resetWalkTimer(){
+  const elapsed=walkElapsedSeconds();
+  if(elapsed>0&&!confirm('현재 산책 타이머를 초기화할까요?'))return;
+  setCurrentWalkTimer({running:false,startedAt:null,accumulated:0,date:today(),startClock:''});
+}
+function applyWalkTimerToForm(){
+  const timer=currentWalkTimer();
+  const seconds=Math.round(walkElapsedSeconds(timer));
+  if(seconds<1)return alert('측정된 산책 시간이 없습니다.');
+  if(window.walkMinutes)walkMinutes.value=Math.max(1,Math.round(seconds/60));
+  if(window.walkStartTime&&!walkStartTime.value)walkStartTime.value=timer.startClock||'';
+}
+function finishWalkTimer(){
+  const timer=currentWalkTimer();
+  const seconds=Math.round(walkElapsedSeconds(timer));
+  if(seconds<1)return alert('측정된 산책 시간이 없습니다.');
+  if(!confirm(`${formatDuration(seconds)} 산책을 오늘 기록할까요?`))return;
+  pet().records.push({
+    id:uid(),
+    type:'walk',
+    date:timer.date||today(),
+    durationSec:seconds,
+    startTime:timer.startClock||'',
+    note:''
+  });
+  setCurrentWalkTimer({running:false,startedAt:null,accumulated:0,date:today(),startClock:''});
+  save();
+  alert('산책 기록을 저장했습니다.');
+}
+
+function renderHome(){const p=pet(),q=p.profile;heroPhoto.src=profileMediaSrc(q.photo)||IRU_PHOTO;heroName.textContent=q.name;heroChips.innerHTML=`<span class="chip">생년월일 ${full(q.birth)}</span><span class="chip">${ageText(q.birth)}</span><span class="chip">${q.breed}</span><span class="chip">${q.sex}</span>`;mAgeDays.textContent=daysAlive(q.birth)+'일';mAgeText.textContent=(daysAlive(q.birth)+1)+'일째 · '+ageText(q.birth);const w=latest('weight');mWeight.textContent=w?Number(w.value).toFixed(2)+' kg':'-';mWeightSub.textContent=w?fmt(w.date)+' 측정':'';const f=daily('meal',today(),r=>Number(r.consumed||0)),sup=daily('meal',today(),r=>(r.items||[]).reduce((s,i)=>s+Number(i.amount||0),0));mFood.textContent=f+' g';mFoodSub.textContent=sup?`총 급여 ${sup} g`:'';const st=daily('stool',today(),r=>Number(r.count||0));mStool.textContent=st+'회';mStoolSub.textContent='배변 상태 기록 포함';homeChecklist.innerHTML=checklistHtml(today());const nm=nextMilestone(p);homeDday.innerHTML=`<div class="row"><div><strong>${nm.days}일째 기념일</strong><small>${full(nm.date)}</small></div><div class="dday">${ddayLabel(nm.date)}</div></div>`;const widgetBg=profileMediaSrc(q.widgetPhoto||q.photo)||'';widgetMount.innerHTML=`<div class="widgetPreview" style="${widgetBg?`background-image:url('${widgetBg}')`:''}"><div class="top"><span>${q.name} 성장 기록</span><span>${daysAlive(q.birth)}일</span></div><div class="main"><div><div class="title">${nm.days}일째 기념일</div><div style="color:#e7eaf0;margin-top:5px">${full(nm.date)}</div></div><div class="num">${ddayLabel(nm.date)}</div></div></div>`;emergencyHome.innerHTML=q.phone?`<div class="row"><div><strong>${q.hospital||'응급 동물병원'}</strong><small>${q.phone}</small></div><a class="btn" href="tel:${q.phone.replace(/[^0-9+]/g,'')}">전화</a></div>`:'<div class="empty">프로필에서 병원을 등록하세요.</div>';renderWalkTimer()}
+function renderRecords(filter='all'){
+  let list=[...pet().records].sort((a,b)=>b.date.localeCompare(a.date));
+  if(filter!=='all')list=list.filter(r=>r.type===filter);
+  recordList.innerHTML=list.map(r=>{
+    let title='',d='';
+    if(r.type==='meal'){
+      const total=(r.items||[]).reduce((s,i)=>s+Number(i.amount||0),0);
+      title=`식사 · ${r.slot||''}`;
+      d=`섭취 ${Number(r.consumed??total)} g`;
+    }
+    if(r.type==='weight'){title='체중';d=Number(r.value).toFixed(2)+' kg'}
+    if(r.type==='stool'){title='배변';d=`${r.count}회 · ${r.state}`}
+    if(r.type==='walk'){
+      title='산책';
+      d=`${Math.max(1,Math.round(Number(r.durationSec||0)/60))}분${r.startTime?' · '+r.startTime+' 시작':''}`;
+    }
+    if(r.type==='symptom'){title=`증상 · ${r.name}`;d=`${r.count}회`}
+    const media=(r.attachments||[]).length?`<div class="mediaGrid">${r.attachments.map((m,i)=>`<div class="mediaItem">${m.type.startsWith('video/')?`<video src="${mediaSrc(m)}" controls playsinline preload="metadata"></video>`:`<img src="${mediaSrc(m)}" alt="첨부사진">`}<small>${m.name}</small></div>`).join('')}</div>`:'';
+    return `<div class="record"><div><strong>${title}</strong><small>${fmt(r.date)} · ${d}${r.note?' · '+r.note:''}</small>${media}</div><div class="actions"><button class="btn secondary" onclick="openRecord('${r.id}')">수정</button><button class="btn danger" onclick="deleteRecord('${r.id}')">삭제</button></div></div>`;
+  }).join('')||'<div class="empty">기록 없음</div>';
+}
+function syncRecordForm(){const t=rType.value;mealForm.style.display=t==='meal'?'block':'none';weightForm.style.display=t==='weight'?'block':'none';stoolForm.style.display=t==='stool'?'block':'none';walkForm.style.display=t==='walk'?'block':'none';symptomForm.style.display=t==='symptom'?'block':'none';mediaForm.style.display=(t==='stool'||t==='symptom')?'block':'none';if(t==='walk')renderWalkTimer()}
 function openRecord(id=''){
   const r=id?pet().records.find(x=>x.id===id):null;
   recordEditId.value=r?.id||'';
@@ -441,16 +595,16 @@ function openRecord(id=''){
   mealItems.innerHTML='';
   if(r?.type==='meal'){
     (r.items||[]).forEach(i=>addMealItem(i.name,i.amount));
-    mealRemain.value=r.remain||0;
+    if(!(r.items||[]).length)addMealItem('사료',r.consumed||'');
     mealSlot.value=r.slot||'아침';
   }else{
-    addMealItem('건식사료 A',40);
-    addMealItem('건식사료 B',20);
-    mealRemain.value=0;
+    addMealItem('사료','');
   }
   weightValue.value=r?.value??'';
   stoolCount.value=r?.count??1;
   stoolState.value=r?.state||'정상';
+  walkMinutes.value=r?.type==='walk'?Math.max(0,Math.round(Number(r.durationSec||0)/60)):0;
+  walkStartTime.value=r?.startTime||'';
   symptomName.value=r?.name||'기침';
   symptomCount.value=r?.count??1;
   syncRecordForm();
@@ -466,7 +620,23 @@ async function cancelRecordEdit(){
   editingOriginalMediaIDs=new Set();
   closeModal('recordModal');
 }
-function addMealItem(name='',amount=''){const e=document.createElement('div');e.className='mealItem';e.innerHTML=`<input placeholder="사료명" value="${name}"><input type="number" min="0" value="${amount}" oninput="mealSummary()"><button class="btn danger" onclick="this.parentElement.remove();mealSummary()">×</button>`;mealItems.appendChild(e);mealSummary()} function mealValues(){return [...mealItems.children].map(x=>({name:x.children[0].value||'사료',amount:Number(x.children[1].value||0)})).filter(x=>x.amount>0)} function mealSummary(){const t=mealValues().reduce((s,x)=>s+x.amount,0),rem=Number(mealRemain.value||0);mealTotal.textContent=t+' g';mealConsumed.textContent=Math.max(0,t-rem)+' g'}
+function addMealItem(name='',amount=''){
+  const e=document.createElement('div');
+  e.className='mealItem';
+  e.innerHTML=`<input placeholder="사료명" value="${name}"><input type="number" min="0" step="0.1" placeholder="먹은 양(g)" value="${amount}" oninput="mealSummary()"><button type="button" class="btn danger" onclick="this.parentElement.remove();mealSummary()">×</button>`;
+  mealItems.appendChild(e);
+  mealSummary();
+}
+function mealValues(){
+  return [...mealItems.children].map(x=>({
+    name:x.children[0].value.trim()||'사료',
+    amount:Number(x.children[1].value||0)
+  })).filter(x=>x.amount>0);
+}
+function mealSummary(){
+  const total=mealValues().reduce((s,x)=>s+x.amount,0);
+  mealConsumed.textContent=`${Number(total.toFixed(1))} g`;
+}
 async function fileToData(file){
   let blob=file;
   let type=file.type||'application/octet-stream';
@@ -517,15 +687,20 @@ async function saveRecord(){
   let o={id,type,date,note};
   if(type==='meal'){
     const items=mealValues();
-    if(!items.length)return alert('사료를 입력하세요.');
-    const total=items.reduce((s,x)=>s+x.amount,0),remain=Number(mealRemain.value||0);
-    o={...o,slot:mealSlot.value,items,remain,consumed:Math.max(0,total-remain)};
+    if(!items.length)return alert('실제로 먹은 사료량을 입력하세요.');
+    const consumed=items.reduce((s,x)=>s+x.amount,0);
+    o={...o,slot:mealSlot.value,items,consumed:Number(consumed.toFixed(1))};
   }
   if(type==='weight'){
     if(!weightValue.value)return alert('체중을 입력하세요.');
     o={...o,value:Number(weightValue.value)};
   }
   if(type==='stool')o={...o,count:Number(stoolCount.value||0),state:stoolState.value,attachments:pendingMedia};
+  if(type==='walk'){
+    const minutes=Number(walkMinutes.value||0);
+    if(minutes<=0)return alert('산책 시간을 입력하거나 타이머 시간을 적용하세요.');
+    o={...o,durationSec:Math.round(minutes*60),startTime:walkStartTime.value||''};
+  }
   if(type==='symptom')o={...o,name:symptomName.value,count:Number(symptomCount.value||0),attachments:pendingMedia};
 
   const retained=new Set((o.attachments||[]).map(x=>x.id));
@@ -922,6 +1097,31 @@ async function clearWidgetPhoto(){
 function closeModal(id){document.getElementById(id).classList.remove('show');rType.disabled=false}
 
 
+
+function migrateMealsToDirectIntakeV06(){
+  const key='pet-health-v06-meal-migrated';
+  if(localStorage.getItem(key)==='1')return;
+  let changed=false;
+  for(const p of (data?.pets||[])){
+    for(const r of (p.records||[])){
+      if(r.type!=='meal')continue;
+      const totalItems=(r.items||[]).reduce((s,i)=>s+Number(i.amount||0),0);
+      const consumed=Number(r.consumed??Math.max(0,totalItems-Number(r.remain||0)));
+      if(Object.prototype.hasOwnProperty.call(r,'remain') || Math.abs(totalItems-consumed)>0.001){
+        r.items=consumed>0?[{name:'사료',amount:Number(consumed.toFixed(1))}]:[];
+        r.consumed=Number(consumed.toFixed(1));
+        delete r.remain;
+        changed=true;
+      }else{
+        r.consumed=Number(totalItems.toFixed(1));
+        delete r.remain;
+      }
+    }
+  }
+  if(changed)saveRaw(data);
+  localStorage.setItem(key,'1');
+}
+
 async function clearDemoDataForV03(){
   const MIGRATION_KEY='pet-health-v03-demo-cleaned';
   if(localStorage.getItem(MIGRATION_KEY)==='1') return;
@@ -1236,14 +1436,14 @@ function drawCharts(){
   const weights=pet().records.filter(r=>r.type==='weight').sort((a,b)=>a.date.localeCompare(b.date)).map(r=>({date:r.date,value:Number(r.value)})).slice(-30);
   const food=agg('meal',r=>Number(r.consumed||0)).slice(-30);
   const stool=agg('stool',r=>Number(r.count||0)).slice(-30);
-  const cough={};
-  pet().records.filter(r=>r.type==='symptom'&&r.name==='기침').forEach(r=>cough[r.date]=(cough[r.date]||0)+Number(r.count||0));
-  const coughPts=Object.entries(cough).sort((a,b)=>a[0].localeCompare(b[0])).map(([date,value])=>({date,value})).slice(-30);
+  const walk=agg('walk',r=>Number(r.durationSec||0)/60)
+    .map(p=>({date:p.date,value:Number(p.value.toFixed(1))}))
+    .slice(-30);
 
   line(weightChart,continuousSeries(weights),{unit:'kg',integer:true,fixedMin:0,fixedMax:8,fixedStep:2});
   line(foodChart,continuousSeries(food),{unit:'g',integer:true,fixedMin:20,fixedMax:100,fixedStep:10});
   bars(stoolChart,stool,{unit:'회'});
-  bars(coughChart,coughPts,{unit:'회'});
+  bars(walkChart,walk,{unit:'분'});
 }
 function renderAll(){renderSwitch();renderHome();renderRecords(document.querySelector('.tab.active')?.dataset.filter||'all');renderMedical();renderDday();renderProfiles();drawCharts()}
 window.onresize=()=>{if(analysis.classList.contains('active'))drawCharts()};
@@ -1251,8 +1451,11 @@ async function boot(){
   data=load();
   await migrateLegacyMedia();
   await clearDemoDataForV03();
+  migrateMealsToDirectIntakeV06();
   await warmMediaCache();
   renderAll();
+  renderWalkTimer();
+  ensureWalkTimerInterval();
   await updateStorageInfo();
 }
 boot().catch(err=>{
@@ -1262,6 +1465,8 @@ boot().catch(err=>{
 </script>
 
 <script>
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderWalkTimer()});
+window.addEventListener('pageshow',renderWalkTimer);
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./service-worker.js').catch(err => {
