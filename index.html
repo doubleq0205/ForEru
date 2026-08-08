@@ -106,12 +106,15 @@ input,select,textarea{min-height:44px}
   }
   .nav{
     min-width:0;
-    padding:9px 2px;
-    font-size:11px;
-    line-height:1.1;
-    white-space:normal;
+    min-height:48px;
+    padding:10px 1px;
+    font-size:13px;
+    line-height:1.15;
+    white-space:nowrap;
     text-align:center;
+    font-weight:760;
   }
+  .nav.active{font-weight:850}
   .toolbar{flex-wrap:wrap}
   .toolbar h1{font-size:25px}
   #medical .toolbar>div{display:flex;gap:7px;width:100%}
@@ -240,11 +243,16 @@ input,select,textarea{min-height:44px}
 }
 </style>
 
+
+@media(max-width:360px){
+  .side .nav{font-size:12px;padding-left:0;padding-right:0}
+}
+
 </head>
 <body>
 <div class="shell">
 <aside class="side">
- <div class="brand">반려견 건강관리<small>iPhone PWA v0.9</small></div>
+ <div class="brand">반려견 건강관리<small>iPhone PWA v0.10</small></div>
  <div id="petSwitch" class="petSwitch"></div>
  <button class="nav active" data-view="home">오늘</button>
  <button class="nav" data-view="records">기록</button>

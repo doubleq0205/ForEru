@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iru-health-pwa-v0.9';
+const CACHE_NAME = 'iru-health-pwa-v0.10';
 const APP_SHELL = [
   './',
   './index.html',
